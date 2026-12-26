@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #04070d;
+  --color-panel: #09101c;
+  --color-panel-2: #0e1626;
+  --color-cyber-green: #00ffa3;
+  --color-cyber-cyan: #00e5ff;
+  --color-cyber-purple: #a855f7;
+  --color-cyber-amber: #f59e0b;
+  --color-ink: #e5eefb;
+  --color-muted: #8ea0ba;
+
+  --font-arabic: "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --font-sans-en: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #04070d;
+    color: #e5eefb;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #04070d;
+    color: #e5eefb;
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="ltr"] body {
+    font-family: var(--font-sans-en);
+  }
+
+  ::selection {
+    background: rgba(0, 255, 163, 0.25);
+    color: #f8fafc;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #04070d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 229, 255, 0.24);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 163, 0.45);
+  }
+}
+
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 163, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.cyber-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.84) 0%, rgba(7, 12, 22, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.terminal-caret {
+  animation: blink 1.05s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cyber-gradient-text {
+  background: linear-gradient(95deg, #00ffa3 0%, #00e5ff 48%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

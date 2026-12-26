@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bgGlow1" cx="35%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#0F172A" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#04070D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="72%" cy="55%" r="48%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#04070D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edgePurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="panelBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1526" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0.96"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#04070D"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#bgGlow1)"/>
+  <rect width="1280" height="720" fill="url(#bgGlow2)"/>
+
+  <!-- Top Telemetry Header -->
+  <rect x="48" y="40" width="1184" height="58" rx="12" fill="url(#panelBg)" stroke="#334155" stroke-opacity="0.7"/>
+  <circle cx="80" cy="69" r="6" fill="#00FFA3"/>
+  <circle cx="102" cy="69" r="6" fill="#00E5FF"/>
+  <circle cx="124" cy="69" r="6" fill="#A855F7"/>
+  <text x="154" y="75" fill="#E2E8F0" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="600">NEXUSMIND // HYBRID VECTOR TOPOLOGY</text>
+  <rect x="860" y="54" width="160" height="30" rx="6" fill="#A855F7" fill-opacity="0.16" stroke="#A855F7" stroke-opacity="0.6"/>
+  <text x="940" y="74" text-anchor="middle" fill="#D8B4FE" font-family="ui-monospace, Consolas, monospace" font-size="13">RECALL@5: 94.2%</text>
+  <rect x="1036" y="54" width="174" height="30" rx="6" fill="#00E5FF" fill-opacity="0.14" stroke="#00E5FF" stroke-opacity="0.6"/>
+  <text x="1123" y="74" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, Consolas, monospace" font-size="13">14.2M CHUNKS</text>
+
+  <!-- Main Embedding Constellation Panel -->
+  <rect x="48" y="120" width="760" height="548" rx="16" fill="url(#panelBg)" stroke="#A855F7" stroke-opacity="0.35"/>
+  <g stroke="url(#edgePurple)" stroke-width="1.5" stroke-opacity="0.45">
+    <line x1="250" y1="300" x2="420" y2="250"/>
+    <line x1="420" y1="250" x2="560" y2="340"/>
+    <line x1="560" y1="340" x2="430" y2="450"/>
+    <line x1="430" y1="450" x2="270" y2="420"/>
+    <line x1="270" y1="420" x2="250" y2="300"/>
+    <line x1="420" y1="250" x2="430" y2="450"/>
+    <line x1="250" y1="300" x2="560" y2="340"/>
+    <line x1="560" y1="340" x2="680" y2="250"/>
+    <line x1="560" y1="340" x2="690" y2="470"/>
+    <line x1="430" y1="450" x2="580" y2="560"/>
+    <line x1="270" y1="420" x2="175" y2="540"/>
+    <line x1="250" y1="300" x2="170" y2="210"/>
+    <line x1="420" y1="250" x2="510" y2="180"/>
+    <line x1="680" y1="250" x2="710" y2="370"/>
+    <line x1="690" y1="470" x2="710" y2="370"/>
+  </g>
+  <!-- Orbital Rings -->
+  <ellipse cx="430" cy="370" rx="260" ry="150" fill="none" stroke="#A855F7" stroke-opacity="0.18" stroke-dasharray="6 8" transform="rotate(-12 430 370)"/>
+  <ellipse cx="430" cy="370" rx="170" ry="96" fill="none" stroke="#00E5FF" stroke-opacity="0.22" stroke-dasharray="4 6" transform="rotate(14 430 370)"/>
+
+  <!-- Nodes -->
+  <g filter="url(#glow)">
+    <circle cx="420" cy="250" r="14" fill="#A855F7"/>
+    <circle cx="560" cy="340" r="18" fill="#00E5FF"/>
+    <circle cx="430" cy="450" r="13" fill="#00FFA3"/>
+    <circle cx="250" cy="300" r="11" fill="#A855F7"/>
+    <circle cx="270" cy="420" r="10" fill="#00E5FF"/>
+    <circle cx="680" cy="250" r="11" fill="#00FFA3"/>
+    <circle cx="690" cy="470" r="12" fill="#A855F7"/>
+    <circle cx="580" cy="560" r="8" fill="#00E5FF"/>
+    <circle cx="175" cy="540" r="9" fill="#00FFA3"/>
+    <circle cx="170" cy="210" r="7" fill="#00E5FF"/>
+    <circle cx="510" cy="180" r="8" fill="#A855F7"/>
+    <circle cx="710" cy="370" r="9" fill="#F59E0B"/>
+  </g>
+  <!-- Center Target Reticle -->
+  <circle cx="560" cy="340" r="36" fill="none" stroke="#00E5FF" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="560" y="394" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, Consolas, monospace" font-size="13">QUERY ANCHOR [cos 0.94]</text>
+  <text x="80" y="160" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="13">HNSW INDEX // 1024-DIM EMBEDDINGS + ACL FILTER</text>
+
+  <!-- Right Side Cards -->
+  <rect x="832" y="120" width="400" height="170" rx="14" fill="url(#panelBg)" stroke="#334155" stroke-opacity="0.75"/>
+  <text x="860" y="156" fill="#A855F7" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">RRF FUSION RANKER</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#CBD5E1">
+    <text x="860" y="192">pgvector HNSW</text>
+    <rect x="980" y="180" width="220" height="12" rx="6" fill="#1E293B"/>
+    <rect x="980" y="180" width="194" height="12" rx="6" fill="#A855F7"/>
+    <text x="860" y="224">BM25 Lexical</text>
+    <rect x="980" y="212" width="220" height="12" rx="6" fill="#1E293B"/>
+    <rect x="980" y="212" width="168" height="12" rx="6" fill="#00E5FF"/>
+    <text x="860" y="256">Cross-Encoder</text>
+    <rect x="980" y="244" width="220" height="12" rx="6" fill="#1E293B"/>
+    <rect x="980" y="244" width="206" height="12" rx="6" fill="#00FFA3"/>
+  </g>
+
+  <rect x="832" y="314" width="400" height="176" rx="14" fill="url(#panelBg)" stroke="#334155" stroke-opacity="0.75"/>
+  <text x="860" y="350" fill="#00E5FF" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">RETRIEVAL LATENCY (ms)</text>
+  <polyline points="860,446 905,432 950,438 995,412 1040,418 1085,392 1130,398 1175,380 1204,386" fill="none" stroke="#00E5FF" stroke-width="3" stroke-linecap="round"/>
+  <polyline points="860,460 905,452 950,454 995,440 1040,446 1085,430 1130,434 1175,420 1204,424" fill="none" stroke="#A855F7" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="860" y="472" fill="#64748B" font-family="ui-monospace, Consolas, monospace" font-size="11">p50: 112ms   p95: 180ms   p99: 214ms</text>
+
+  <rect x="832" y="514" width="400" height="154" rx="14" fill="url(#panelBg)" stroke="#00FFA3" stroke-opacity="0.35"/>
+  <text x="860" y="550" fill="#00FFA3" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">GROUNDED CITATION LOCK</text>
+  <rect x="860" y="570" width="344" height="22" rx="5" fill="#00FFA3" fill-opacity="0.1"/>
+  <text x="872" y="586" fill="#A7F3D0" font-family="ui-monospace, Consolas, monospace" font-size="12">✓ Tenant ACL Pushdown Active</text>
+  <rect x="860" y="602" width="344" height="22" rx="5" fill="#A855F7" fill-opacity="0.12"/>
+  <text x="872" y="618" fill="#E9D5FF" font-family="ui-monospace, Consolas, monospace" font-size="12">✓ Hallucination Rate: -81% vs Baseline</text>
+  <rect x="860" y="634" width="344" height="22" rx="5" fill="#00E5FF" fill-opacity="0.1"/>
+  <text x="872" y="650" fill="#A5F3FC" font-family="ui-monospace, Consolas, monospace" font-size="12">✓ FP16 GPU Micro-Batch Reranker</text>
+</svg>
