@@ -353,7 +353,7 @@ export function EdgeGateMockup({ lang, variant }: MockupProps) {
           ].map((k) => (
             <div key={k.l} className="rounded-lg border border-white/10 bg-[#0d1524] p-2">
               <div className="text-[9px] text-slate-400">{k.l}</div>
-              <div className={`mt-0.5 font-mono text-xs font-bold ${k.c}`}>{k.v}</div>
+              <div dir="ltr" className={`mt-0.5 inline-block font-mono text-xs font-bold ${k.c}`}>{k.v}</div>
             </div>
           ))}
         </div>

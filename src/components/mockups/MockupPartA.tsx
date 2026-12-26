@@ -287,7 +287,7 @@ export function MizanErpMockup({ lang, variant }: MockupProps) {
               <div key={inv.id} className="flex items-center justify-between px-2.5 py-1.5">
                 <span className="text-cyan-300">{inv.id}</span>
                 <span className="truncate font-sans text-slate-300">{inv.client}</span>
-                <span className="text-slate-100">{inv.ttc}</span>
+                <span dir="ltr" className="text-slate-100">{inv.ttc}</span>
                 <span
                   className={`rounded px-1.5 py-0.5 text-[8.5px] ${
                     inv.state === "PAID"

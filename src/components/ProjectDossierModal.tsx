@@ -235,69 +235,66 @@ export function ProjectDossierModal({
                             </span>
                           </div>
 
-                          <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#04070D]">
-                            <div className="relative aspect-[16/9] w-full">
+                          <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#04070D]">
+                            <div className="aspect-[16/9] w-full overflow-hidden">
                               <ProjectMockup
                                 projectId={project.id}
                                 lang={lang}
                                 variant={activeSlide.variant}
                               />
-                              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/80 to-transparent" />
-
-                              {/* Tag */}
-                              <span
-                                className={`absolute start-3 bottom-10 rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-bold backdrop-blur-md ${accent.badge}`}
-                              >
-                                {activeSlide.tag[lang]}
-                              </span>
-
-                              {/* Zoom */}
-                              <button
-                                type="button"
-                                onClick={() => setLightboxOpen(true)}
-                                className="absolute end-3 bottom-10 inline-flex items-center gap-1 rounded-md border border-white/20 bg-black/75 px-2 py-1 font-mono text-[9.5px] font-semibold text-white backdrop-blur-md transition hover:border-cyber-green hover:text-cyber-green"
-                              >
-                                <Maximize2 className="h-3 w-3" />
-                                <span>{UI_COPY.modal.zoomHint[lang]}</span>
-                              </button>
-
-                              {/* Prev/Next on Gallery */}
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setSelectedImageIdx((prev) =>
-                                    (prev - 1 + mockupSlides.length) % mockupSlides.length
-                                  )
-                                }
-                                className="absolute start-2.5 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/75 p-2 text-white backdrop-blur-md transition hover:border-cyber-cyan hover:text-cyber-cyan"
-                                aria-label="Previous view"
-                              >
-                                {lang === "ar" ? (
-                                  <ChevronRight className="h-4 w-4" />
-                                ) : (
-                                  <ChevronLeft className="h-4 w-4" />
-                                )}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setSelectedImageIdx((prev) => (prev + 1) % mockupSlides.length)
-                                }
-                                className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/75 p-2 text-white backdrop-blur-md transition hover:border-cyber-cyan hover:text-cyber-cyan"
-                                aria-label="Next view"
-                              >
-                                {lang === "ar" ? (
-                                  <ChevronLeft className="h-4 w-4" />
-                                ) : (
-                                  <ChevronRight className="h-4 w-4" />
-                                )}
-                              </button>
-
-                              {/* Caption */}
-                              <div className="absolute bottom-2.5 start-3 end-3">
-                                <p className="truncate text-xs font-medium text-slate-100">
+                            </div>
+                            {/* Dedicated clean toolbar beneath mockup — zero overlap */}
+                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#070D19] px-4 py-2.5">
+                              <div className="flex min-w-0 items-center gap-2.5">
+                                <span
+                                  className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${accent.badge}`}
+                                >
+                                  {activeSlide.tag[lang]}
+                                </span>
+                                <p className="truncate text-xs font-medium text-slate-200">
                                   {activeSlide.caption[lang]}
                                 </p>
+                              </div>
+
+                              <div className="flex shrink-0 items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setSelectedImageIdx((prev) =>
+                                      (prev - 1 + mockupSlides.length) % mockupSlides.length
+                                    )
+                                  }
+                                  className="rounded-lg border border-white/15 bg-white/5 p-1.5 text-white transition hover:border-cyber-cyan hover:text-cyber-cyan"
+                                  aria-label="Previous view"
+                                >
+                                  {lang === "ar" ? (
+                                    <ChevronRight className="h-3.5 w-3.5" />
+                                  ) : (
+                                    <ChevronLeft className="h-3.5 w-3.5" />
+                                  )}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setSelectedImageIdx((prev) => (prev + 1) % mockupSlides.length)
+                                  }
+                                  className="rounded-lg border border-white/15 bg-white/5 p-1.5 text-white transition hover:border-cyber-cyan hover:text-cyber-cyan"
+                                  aria-label="Next view"
+                                >
+                                  {lang === "ar" ? (
+                                    <ChevronLeft className="h-3.5 w-3.5" />
+                                  ) : (
+                                    <ChevronRight className="h-3.5 w-3.5" />
+                                  )}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setLightboxOpen(true)}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 font-mono text-[10px] font-semibold text-white transition hover:border-cyber-green hover:text-cyber-green"
+                                >
+                                  <Maximize2 className="h-3 w-3" />
+                                  <span>{UI_COPY.modal.zoomHint[lang]}</span>
+                                </button>
                               </div>
                             </div>
                           </div>

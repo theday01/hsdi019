@@ -111,34 +111,34 @@ export function ProjectsSection({
                 tabIndex={0}
                 className={`glass-panel group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 text-start transition-all duration-300 hover:-translate-y-1 ${accent.borderHover} ${accent.glow} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-green`}
               >
-                {/* Cover Media — crisp real UI mockup */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#060B14]">
-                  <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-                    <ProjectMockup projectId={project.id} lang={lang} variant="main" />
+                {/* Cover Media — crisp real UI mockup (100% unobstructed) */}
+                <div className="overflow-hidden border-b border-white/10 bg-[#060B14]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden">
+                    <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]">
+                      <ProjectMockup projectId={project.id} lang={lang} variant="main" />
+                    </div>
                   </div>
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070C16] to-transparent" />
-
-                  {/* Bottom overlay status */}
-                  <div className="absolute bottom-2.5 start-3 end-3 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
+                  {/* Dedicated status strip beneath mockup — zero overlap */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/8 bg-[#070C17] px-3.5 py-2">
+                    <div className="flex items-center gap-2">
                       <span
-                        className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold backdrop-blur-md ${accent.badge}`}
+                        className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${accent.badge}`}
                       >
                         {project.code}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/75 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-200 backdrop-blur-md">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-slate-200">
                         <span className={`h-1.5 w-1.5 rounded-full ${accent.dot}`} />
                         {project.status[lang]}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <span
                         dir="ltr"
-                        className="rounded-md border border-white/15 bg-black/75 px-2 py-0.5 font-mono text-[10px] font-bold backdrop-blur-md"
+                        className="rounded-md border border-white/12 bg-black/45 px-2 py-0.5 font-mono text-[10px] font-bold"
                       >
                         <span className={accent.text}>{project.heroMetric.value}</span>
                       </span>
-                      <span className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/75 px-2 py-0.5 font-mono text-[10px] text-slate-200 backdrop-blur-md sm:inline-flex">
+                      <span className="hidden items-center gap-1 font-mono text-[10px] text-slate-400 sm:inline-flex">
                         <Users className="h-3 w-3 text-cyber-cyan" />
                         {project.teamSize}
                       </span>
