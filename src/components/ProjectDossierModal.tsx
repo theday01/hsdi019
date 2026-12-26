@@ -23,6 +23,7 @@ import {
 import type { Language, Project } from "@/types/portfolio";
 import { DOMAIN_LABELS, UI_COPY } from "@/data/profile";
 import { ACCENT_STYLES } from "@/lib/accent";
+import { assetPath } from "@/lib/assetPath";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { ProjectMockup } from "./ProjectMockup";
 import type { MockupVariant } from "./mockups/MockupPartA";
@@ -107,18 +108,26 @@ export function ProjectDossierModal({
             {/* Top Dossier Header */}
             {(() => {
               const accent = ACCENT_STYLES[project.accent];
-              const mockupSlides: { variant: MockupVariant; tag: { ar: string; en: string }; caption: { ar: string; en: string } }[] = [
+              const mockupSlides: {
+                kind: "screenshot" | "mockup";
+                variant: MockupVariant;
+                tag: { ar: string; en: string };
+                caption: { ar: string; en: string };
+              }[] = [
                 {
+                  kind: "screenshot",
                   variant: "main",
-                  tag: { ar: "الواجهة الرئيسية", en: "MAIN INTERFACE" },
+                  tag: { ar: "لقطة حقيقية للنظام", en: "LIVE APP SCREENSHOT" },
                   caption: project.gallery[0]?.caption ?? project.subtitle,
                 },
                 {
+                  kind: "mockup",
                   variant: "secondary",
                   tag: { ar: "لوحة العمليات والتفاصيل", en: "OPERATIONS VIEW" },
                   caption: project.gallery[1]?.caption ?? project.summary,
                 },
                 {
+                  kind: "mockup",
                   variant: "workflow",
                   tag: { ar: "سجل التطوير و CI", en: "GIT & CI PIPELINE" },
                   caption: {
@@ -237,11 +246,19 @@ export function ProjectDossierModal({
 
                           <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#04070D]">
                             <div className="aspect-[16/9] w-full overflow-hidden">
-                              <ProjectMockup
-                                projectId={project.id}
-                                lang={lang}
-                                variant={activeSlide.variant}
-                              />
+                              {activeSlide.kind === "screenshot" ? (
+                                <img
+                                  src={assetPath(`/images/${project.id}.png`)}
+                                  alt={activeSlide.caption[lang]}
+                                  className="h-full w-full object-cover object-top"
+                                />
+                              ) : (
+                                <ProjectMockup
+                                  projectId={project.id}
+                                  lang={lang}
+                                  variant={activeSlide.variant}
+                                />
+                              )}
                             </div>
                             {/* Dedicated clean toolbar beneath mockup — zero overlap */}
                             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#070D19] px-4 py-2.5">
@@ -313,13 +330,21 @@ export function ProjectDossierModal({
                                 }`}
                               >
                                 <div dir="ltr" className="pointer-events-none relative aspect-[16/9] w-full overflow-hidden">
-                                  <div className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50">
-                                    <ProjectMockup
-                                      projectId={project.id}
-                                      lang={lang}
-                                      variant={slide.variant}
+                                  {slide.kind === "screenshot" ? (
+                                    <img
+                                      src={assetPath(`/images/${project.id}.png`)}
+                                      alt={slide.tag[lang]}
+                                      className="h-full w-full object-cover object-top"
                                     />
-                                  </div>
+                                  ) : (
+                                    <div className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50">
+                                      <ProjectMockup
+                                        projectId={project.id}
+                                        lang={lang}
+                                        variant={slide.variant}
+                                      />
+                                    </div>
+                                  )}
                                 </div>
                                 <span className="block border-t border-white/10 bg-[#080E1A] px-2 py-1.5 text-center font-mono text-[10px] text-slate-200">
                                   {slide.tag[lang]}
@@ -683,11 +708,19 @@ export function ProjectDossierModal({
                           onClick={(e) => e.stopPropagation()}
                         >
                           <div className="aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/20 shadow-2xl">
-                            <ProjectMockup
-                              projectId={project.id}
-                              lang={lang}
-                              variant={activeSlide.variant}
-                            />
+                            {activeSlide.kind === "screenshot" ? (
+                              <img
+                                src={assetPath(`/images/${project.id}.png`)}
+                                alt={activeSlide.caption[lang]}
+                                className="h-full w-full object-cover object-top"
+                              />
+                            ) : (
+                              <ProjectMockup
+                                projectId={project.id}
+                                lang={lang}
+                                variant={activeSlide.variant}
+                              />
+                            )}
                           </div>
                           <p className="text-center text-sm text-slate-300">
                             {activeSlide.caption[lang]}

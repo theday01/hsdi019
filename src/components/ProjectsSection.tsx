@@ -5,7 +5,7 @@ import { ArrowUpRight, Layers, Users, X } from "lucide-react";
 import type { DomainId, Language, Project } from "@/types/portfolio";
 import { DOMAIN_LABELS, UI_COPY } from "@/data/profile";
 import { ACCENT_STYLES } from "@/lib/accent";
-import { ProjectMockup } from "./ProjectMockup";
+import { assetPath } from "@/lib/assetPath";
 
 interface ProjectsSectionProps {
   lang: Language;
@@ -111,12 +111,15 @@ export function ProjectsSection({
                 tabIndex={0}
                 className={`glass-panel group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 text-start transition-all duration-300 hover:-translate-y-1 ${accent.borderHover} ${accent.glow} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-green`}
               >
-                {/* Cover Media — crisp real UI mockup (100% unobstructed) */}
+                {/* Cover Media — authentic 1280x720 production app screenshot */}
                 <div className="overflow-hidden border-b border-white/10 bg-[#060B14]">
                   <div className="relative aspect-[16/9] w-full overflow-hidden">
-                    <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]">
-                      <ProjectMockup projectId={project.id} lang={lang} variant="main" />
-                    </div>
+                    <img
+                      src={assetPath(`/images/${project.id}.png`)}
+                      alt={project.title[lang]}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                    />
                   </div>
                   {/* Dedicated status strip beneath mockup — zero overlap */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/8 bg-[#070C17] px-3.5 py-2">

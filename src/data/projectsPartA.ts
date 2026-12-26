@@ -19,7 +19,7 @@ export const PROJECTS_PART_A: Project[] = [
     teamSize: "4 Engineers",
     primaryLanguages: ["TypeScript", "Next.js", "Node.js", "PostgreSQL"],
     accent: "cyan",
-    coverImage: "/images/chronoops.jpg",
+    coverImage: "/images/souqpos.png",
     heroMetric: {
       value: "18 Stores",
       label: { ar: "فروع متصلة لحظياً", en: "Synced Retail Branches" },
@@ -246,7 +246,7 @@ export const PROJECTS_PART_A: Project[] = [
     teamSize: "4 Engineers",
     primaryLanguages: ["C#", ".NET 8", "PostgreSQL", "Docker"],
     accent: "green",
-    coverImage: "/images/vaultmesh.jpg",
+    coverImage: "/images/mizanerp.png",
     heroMetric: {
       value: "24 SMEs",
       label: { ar: "شركة تستخدم النظام", en: "Active Client Companies" },
@@ -425,7 +425,7 @@ export const PROJECTS_PART_A: Project[] = [
     teamSize: "4 Engineers",
     primaryLanguages: ["Go", "PostgreSQL", "Kafka", "Redis"],
     accent: "cyan",
-    coverImage: "/images/aetherledger.jpg",
+    coverImage: "/images/paybridge.png",
     heroMetric: {
       value: "4,200/day",
       label: { ar: "عملية دفع ومطابقة", en: "Daily Transactions" },
@@ -606,7 +606,7 @@ export const PROJECTS_PART_A: Project[] = [
     teamSize: "4 Engineers",
     primaryLanguages: ["Flutter", "Kotlin", "Swift", "SQLite"],
     accent: "green",
-    coverImage: "/images/pulsepay.jpg",
+    coverImage: "/images/wassel.png",
     heroMetric: {
       value: "850/day",
       label: { ar: "عملية توصيل ناجحة", en: "Daily Deliveries" },

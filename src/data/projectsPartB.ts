@@ -19,7 +19,7 @@ export const PROJECTS_PART_B: Project[] = [
     teamSize: "5 Engineers",
     primaryLanguages: ["Java", "Spring Boot", "PostgreSQL", "Docker"],
     accent: "purple",
-    coverImage: "/images/sentineledge.jpg",
+    coverImage: "/images/shifacare.png",
     heroMetric: {
       value: "38 Clinics",
       label: { ar: "عيادة ومركز طبي", en: "Active Medical Clinics" },
@@ -195,7 +195,7 @@ public BookingResult bookSlot(BookSlotRequest req, UUID actorId) {
     teamSize: "3 Engineers",
     primaryLanguages: ["TypeScript", "Next.js", "Python", "Redis"],
     accent: "cyan",
-    coverImage: "/images/nexusmind.svg",
+    coverImage: "/images/dirasalms.png",
     heroMetric: {
       value: "9,800+",
       label: { ar: "طالب مسجل نشط", en: "Active Enrolled Students" },
@@ -368,7 +368,7 @@ public BookingResult bookSlot(BookSlotRequest req, UUID actorId) {
     teamSize: "3 Engineers",
     primaryLanguages: ["Python", "FastAPI", "PyTorch", "OpenCV"],
     accent: "purple",
-    coverImage: "/images/visionqc.svg",
+    coverImage: "/images/documind.png",
     heroMetric: {
       value: "-70%",
       label: { ar: "انخفاض الإدخال اليدوي", en: "Less Manual Data Entry" },
@@ -544,7 +544,7 @@ public BookingResult bookSlot(BookSlotRequest req, UUID actorId) {
     teamSize: "3 Engineers",
     primaryLanguages: ["Rust", "Docker", "Kubernetes", "Terraform"],
     accent: "amber",
-    coverImage: "/images/kubeforge.jpg",
+    coverImage: "/images/edgegate.png",
     heroMetric: {
       value: "500+ Apps",
       label: { ar: "بيئة تشغيل موحدة ومراقبة", en: "Standardized Deployments" },
