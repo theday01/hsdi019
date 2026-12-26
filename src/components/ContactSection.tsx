@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Briefcase,
   Check,
+  CheckCircle2,
   Copy,
   Github,
   Globe2,
@@ -26,21 +27,37 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
-  const [copied, setCopied] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copiedMsg, setCopiedMsg] = useState(false);
   const [name, setName] = useState("");
   const [replyContact, setReplyContact] = useState("");
   const [countryCode, setCountryCode] = useState("MA");
   const [projectTypeId, setProjectTypeId] = useState<string>("ecommerce");
   const [customProject, setCustomProject] = useState("");
   const [message, setMessage] = useState("");
+  const [preparedBrief, setPreparedBrief] = useState<{
+    text: string;
+    waUrl: string;
+  } | null>(null);
 
   const handleCopyPhone = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.whatsapp);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2200);
     } catch {
-      // Clipboard fallback ignored
+      // Fallback ignored
+    }
+  };
+
+  const handleCopyMessage = async () => {
+    if (!preparedBrief) return;
+    try {
+      await navigator.clipboard.writeText(preparedBrief.text);
+      setCopiedMsg(true);
+      setTimeout(() => setCopiedMsg(false), 2200);
+    } catch {
+      // Fallback ignored
     }
   };
 
@@ -59,15 +76,28 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
       lang === "ar"
         ? "مرحباً حمزة سعدي، لدي استفسار بخصوص مشروع برمجي:"
         : "Hello Hamza Saadi, I have a project inquiry:",
-      `${lang === "ar" ? "الاسم/الشركة" : "Name/Company"}: ${name}`,
-      `${lang === "ar" ? "التواصل" : "Contact"}: ${replyContact}`,
+      `${lang === "ar" ? "الاسم/الشركة" : "Name/Company"}: ${name.trim()}`,
+      `${lang === "ar" ? "التواصل" : "Contact"}: ${replyContact.trim()}`,
       `${lang === "ar" ? "الدولة" : "Country"}: ${country ? `${country[lang]} (${country.code})` : countryCode}`,
       `${lang === "ar" ? "نوع المشروع" : "Project Type"}: ${selectedScope}`,
       "",
-      message,
+      message.trim(),
     ];
-    const encoded = encodeURIComponent(lines.join("\n"));
-    window.open(`${PROFILE.whatsappUrl}?text=${encoded}`, "_blank", "noopener,noreferrer");
+
+    const fullText = lines.join("\n");
+    const waUrl = `${PROFILE.whatsappUrl}?text=${encodeURIComponent(fullText)}`;
+
+    // Save prepared brief so the user always gets visible confirmation + direct link + copy button
+    setPreparedBrief({ text: fullText, waUrl });
+
+    // Trigger direct anchor click (much less likely to be blocked than window.open)
+    const link = document.createElement("a");
+    link.href = waUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -129,8 +159,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                   onClick={handleCopyPhone}
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-cyber-green/35 bg-cyber-green/10 px-3 py-2 font-mono text-xs font-semibold text-cyber-green transition hover:bg-cyber-green/20"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span>{copied ? UI_COPY.contact.copied[lang] : UI_COPY.contact.copyEmail[lang]}</span>
+                  {copiedPhone ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>
+                    {copiedPhone ? UI_COPY.contact.copied[lang] : UI_COPY.contact.copyEmail[lang]}
+                  </span>
                 </button>
               </div>
 
@@ -196,7 +228,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                   type="text"
                   required
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    setPreparedBrief(null);
+                  }}
                   placeholder={lang === "ar" ? "الاسم الكامل أو اسم الشركة" : "Full Name or Company"}
                   className="w-full rounded-xl border border-white/12 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-slate-600 transition focus:border-cyber-cyan focus:bg-black/70 focus:outline-none"
                 />
@@ -212,7 +247,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                   required
                   dir="ltr"
                   value={replyContact}
-                  onChange={(e) => setReplyContact(e.target.value)}
+                  onChange={(e) => {
+                    setReplyContact(e.target.value);
+                    setPreparedBrief(null);
+                  }}
                   placeholder="name@company.com / +212..."
                   className="w-full rounded-xl border border-white/12 bg-black/50 px-4 py-3 font-mono text-sm text-white placeholder:text-slate-600 transition focus:border-cyber-green focus:bg-black/70 focus:outline-none"
                 />
@@ -227,7 +265,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
               </span>
               <select
                 value={countryCode}
-                onChange={(e) => setCountryCode(e.target.value)}
+                onChange={(e) => {
+                  setCountryCode(e.target.value);
+                  setPreparedBrief(null);
+                }}
                 className="w-full rounded-xl border border-white/12 bg-[#070C16] px-4 py-3 text-sm text-white transition focus:border-cyber-purple focus:outline-none"
               >
                 {ALL_COUNTRIES.map((c) => (
@@ -246,7 +287,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
               </span>
               <select
                 value={projectTypeId}
-                onChange={(e) => setProjectTypeId(e.target.value)}
+                onChange={(e) => {
+                  setProjectTypeId(e.target.value);
+                  setPreparedBrief(null);
+                }}
                 className="w-full rounded-xl border border-white/12 bg-[#070C16] px-4 py-3 text-sm text-white transition focus:border-cyber-amber focus:outline-none"
               >
                 {PROJECT_TYPES.map((t) => (
@@ -276,7 +320,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                     type="text"
                     required
                     value={customProject}
-                    onChange={(e) => setCustomProject(e.target.value)}
+                    onChange={(e) => {
+                      setCustomProject(e.target.value);
+                      setPreparedBrief(null);
+                    }}
                     placeholder={
                       lang === "ar"
                         ? "مثال: نظام إدارة أسطول سيارات أو منصة حجز ملاعب..."
@@ -296,7 +343,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                 rows={4}
                 required
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  setPreparedBrief(null);
+                }}
                 placeholder={
                   lang === "ar"
                     ? "اشرح باختصار فكرة المشروع، المزايا المطلوبة، والجدول الزمني المتوقع..."
@@ -318,6 +368,65 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                 {lang === "ar" ? "رد سريع عبر واتساب" : "Direct reply via WhatsApp"}
               </span>
             </div>
+
+            {/* Instant Confirmation Box (Guarantees user always sees result even if browser blocks popup) */}
+            <AnimatePresence>
+              {preparedBrief && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  className="mt-4 rounded-2xl border border-cyber-green/45 bg-cyber-green/10 p-4"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyber-green" />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-bold text-white">
+                        {lang === "ar"
+                          ? "تم تجهيز رسالتك بنجاح! اضغط على الزر أدناه لفتح واتساب مباشرة:"
+                          : "Your message is ready! Click below to open WhatsApp directly:"}
+                      </p>
+                      <pre className="mt-2.5 max-h-36 overflow-auto whitespace-pre-wrap rounded-xl border border-white/10 bg-black/50 p-3 font-mono text-[11px] text-slate-200">
+                        {preparedBrief.text}
+                      </pre>
+                      <div className="mt-3 flex flex-wrap gap-2.5">
+                        <a
+                          href={preparedBrief.waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-xl bg-cyber-green px-4 py-2 text-xs font-bold text-[#04070D] transition hover:brightness-110"
+                        >
+                          <MessageCircle className="h-4 w-4" />
+                          <span>
+                            {lang === "ar" ? "افتح واتساب وأرسل الآن" : "Open WhatsApp & Send"}
+                          </span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={handleCopyMessage}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-black/40 px-4 py-2 text-xs font-semibold text-white transition hover:border-cyber-cyan hover:text-cyber-cyan"
+                        >
+                          {copiedMsg ? (
+                            <Check className="h-3.5 w-3.5 text-cyber-green" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                          <span>
+                            {copiedMsg
+                              ? lang === "ar"
+                                ? "تم نسخ الرسالة!"
+                                : "Copied!"
+                              : lang === "ar"
+                              ? "نسخ نص الرسالة"
+                              : "Copy Message"}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <p className="text-[11px] leading-relaxed text-slate-500">
               {UI_COPY.contact.formNote[lang]}
