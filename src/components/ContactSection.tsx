@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  AlertCircle,
   ArrowUpRight,
   Briefcase,
   Check,
   CheckCircle2,
   Copy,
+  ExternalLink,
   Github,
   Globe2,
   Linkedin,
@@ -26,6 +28,33 @@ interface ContactSectionProps {
   onOpenTerminal: () => void;
 }
 
+const WHATSAPP_DIGITS = "212700979284";
+
+async function copyToClipboard(text: string): Promise<boolean> {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to legacy textarea copy
+    }
+  }
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(area);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedMsg, setCopiedMsg] = useState(false);
@@ -35,39 +64,84 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
   const [projectTypeId, setProjectTypeId] = useState<string>("ecommerce");
   const [customProject, setCustomProject] = useState("");
   const [message, setMessage] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
   const [preparedBrief, setPreparedBrief] = useState<{
     text: string;
-    waUrl: string;
+    apiUrl: string;
+    webUrl: string;
+    waMeUrl: string;
   } | null>(null);
 
+  const confirmRef = useRef<HTMLDivElement>(null);
+
   const handleCopyPhone = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.whatsapp);
+    if (await copyToClipboard(PROFILE.whatsapp)) {
       setCopiedPhone(true);
       setTimeout(() => setCopiedPhone(false), 2200);
-    } catch {
-      // Fallback ignored
     }
   };
 
   const handleCopyMessage = async () => {
     if (!preparedBrief) return;
-    try {
-      await navigator.clipboard.writeText(preparedBrief.text);
+    if (await copyToClipboard(preparedBrief.text)) {
       setCopiedMsg(true);
       setTimeout(() => setCopiedMsg(false), 2200);
-    } catch {
-      // Fallback ignored
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const clearStatus = () => {
+    if (formError) setFormError(null);
+    if (preparedBrief) setPreparedBrief(null);
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const trimmedName = name.trim();
+    const trimmedContact = replyContact.trim();
+    const trimmedCustom = customProject.trim();
+    const trimmedMsg = message.trim();
+
+    if (!trimmedName) {
+      setFormError(
+        lang === "ar"
+          ? "من فضلك أدخل الاسم أو اسم الشركة أولاً."
+          : "Please enter your name or company first."
+      );
+      return;
+    }
+    if (!trimmedContact) {
+      setFormError(
+        lang === "ar"
+          ? "من فضلك أدخل بريدك الإلكتروني أو رقم هاتفك للتواصل معك."
+          : "Please enter your email or phone number so I can reply."
+      );
+      return;
+    }
+    if (projectTypeId === "other" && !trimmedCustom) {
+      setFormError(
+        lang === "ar"
+          ? "من فضلك اكتب اسم أو نوع مشروعك في الحقل المخصص."
+          : "Please specify your project name or type."
+      );
+      return;
+    }
+    if (!trimmedMsg) {
+      setFormError(
+        lang === "ar"
+          ? "من فضلك اكتب وصفاً مختصراً لمشروعك قبل الإرسال."
+          : "Please write a brief description of your project."
+      );
+      return;
+    }
+
+    setFormError(null);
+
     const country = ALL_COUNTRIES.find((c) => c.code === countryCode);
     const projectObj = PROJECT_TYPES.find((t) => t.id === projectTypeId);
     const selectedScope =
       projectTypeId === "other"
-        ? customProject.trim() || (lang === "ar" ? "مشروع مخصص" : "Custom Project")
+        ? trimmedCustom
         : projectObj
         ? projectObj[lang]
         : projectTypeId;
@@ -76,28 +150,35 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
       lang === "ar"
         ? "مرحباً حمزة سعدي، لدي استفسار بخصوص مشروع برمجي:"
         : "Hello Hamza Saadi, I have a project inquiry:",
-      `${lang === "ar" ? "الاسم/الشركة" : "Name/Company"}: ${name.trim()}`,
-      `${lang === "ar" ? "التواصل" : "Contact"}: ${replyContact.trim()}`,
-      `${lang === "ar" ? "الدولة" : "Country"}: ${country ? `${country[lang]} (${country.code})` : countryCode}`,
+      `${lang === "ar" ? "الاسم/الشركة" : "Name/Company"}: ${trimmedName}`,
+      `${lang === "ar" ? "التواصل" : "Contact"}: ${trimmedContact}`,
+      `${lang === "ar" ? "الدولة" : "Country"}: ${
+        country ? `${country[lang]} (${country.code})` : countryCode
+      }`,
       `${lang === "ar" ? "نوع المشروع" : "Project Type"}: ${selectedScope}`,
       "",
-      message.trim(),
+      trimmedMsg,
     ];
 
     const fullText = lines.join("\n");
-    const waUrl = `${PROFILE.whatsappUrl}?text=${encodeURIComponent(fullText)}`;
+    const encoded = encodeURIComponent(fullText);
+    const apiUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_DIGITS}&text=${encoded}`;
+    const webUrl = `https://web.whatsapp.com/send?phone=${WHATSAPP_DIGITS}&text=${encoded}`;
+    const waMeUrl = `https://wa.me/${WHATSAPP_DIGITS}?text=${encoded}`;
 
-    // Save prepared brief so the user always gets visible confirmation + direct link + copy button
-    setPreparedBrief({ text: fullText, waUrl });
+    setPreparedBrief({ text: fullText, apiUrl, webUrl, waMeUrl });
 
-    // Trigger direct anchor click (much less likely to be blocked than window.open)
-    const link = document.createElement("a");
-    link.href = waUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    // Scroll confirmation card into clear view immediately
+    setTimeout(() => {
+      confirmRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 80);
+
+    // Attempt opening WhatsApp directly inside the click event
+    try {
+      window.open(apiUrl, "_blank", "noopener,noreferrer");
+    } catch {
+      // Blocked popup is handled gracefully by the visible action card below
+    }
   };
 
   return (
@@ -136,7 +217,7 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                 className="mt-7 flex items-center justify-between gap-2 rounded-2xl border border-cyber-green/35 bg-[#060C16]/90 p-4 shadow-[0_0_24px_rgba(0,255,163,0.08)] transition hover:border-cyber-green/65"
               >
                 <a
-                  href={PROFILE.whatsappUrl}
+                  href={`https://api.whatsapp.com/send?phone=${WHATSAPP_DIGITS}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex min-w-0 items-center gap-3 text-white transition hover:text-cyber-green"
@@ -213,8 +294,9 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
             </div>
           </div>
 
-          {/* Right Column — Polished Project Brief Form */}
+          {/* Right Column — Bulletproof WhatsApp Brief Form */}
           <form
+            noValidate
             onSubmit={handleSubmit}
             className="space-y-4 rounded-2xl border border-white/10 bg-[#050A14]/75 p-5 sm:p-7 lg:col-span-7"
           >
@@ -226,11 +308,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                 </span>
                 <input
                   type="text"
-                  required
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
-                    setPreparedBrief(null);
+                    clearStatus();
                   }}
                   placeholder={lang === "ar" ? "الاسم الكامل أو اسم الشركة" : "Full Name or Company"}
                   className="w-full rounded-xl border border-white/12 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-slate-600 transition focus:border-cyber-cyan focus:bg-black/70 focus:outline-none"
@@ -244,12 +325,11 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                 </span>
                 <input
                   type="text"
-                  required
                   dir="ltr"
                   value={replyContact}
                   onChange={(e) => {
                     setReplyContact(e.target.value);
-                    setPreparedBrief(null);
+                    clearStatus();
                   }}
                   placeholder="name@company.com / +212..."
                   className="w-full rounded-xl border border-white/12 bg-black/50 px-4 py-3 font-mono text-sm text-white placeholder:text-slate-600 transition focus:border-cyber-green focus:bg-black/70 focus:outline-none"
@@ -267,7 +347,7 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                 value={countryCode}
                 onChange={(e) => {
                   setCountryCode(e.target.value);
-                  setPreparedBrief(null);
+                  clearStatus();
                 }}
                 className="w-full rounded-xl border border-white/12 bg-[#070C16] px-4 py-3 text-sm text-white transition focus:border-cyber-purple focus:outline-none"
               >
@@ -289,7 +369,7 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                 value={projectTypeId}
                 onChange={(e) => {
                   setProjectTypeId(e.target.value);
-                  setPreparedBrief(null);
+                  clearStatus();
                 }}
                 className="w-full rounded-xl border border-white/12 bg-[#070C16] px-4 py-3 text-sm text-white transition focus:border-cyber-amber focus:outline-none"
               >
@@ -318,11 +398,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                   </span>
                   <input
                     type="text"
-                    required
                     value={customProject}
                     onChange={(e) => {
                       setCustomProject(e.target.value);
-                      setPreparedBrief(null);
+                      clearStatus();
                     }}
                     placeholder={
                       lang === "ar"
@@ -341,11 +420,10 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
               </span>
               <textarea
                 rows={4}
-                required
                 value={message}
                 onChange={(e) => {
                   setMessage(e.target.value);
-                  setPreparedBrief(null);
+                  clearStatus();
                 }}
                 placeholder={
                   lang === "ar"
@@ -356,10 +434,26 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
               />
             </label>
 
+            {/* Visible Inline Validation Error */}
+            <AnimatePresence>
+              {formError && (
+                <motion.div
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  role="alert"
+                  className="flex items-center gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/12 px-4 py-3 text-xs font-semibold text-rose-200 sm:text-sm"
+                >
+                  <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                  <span>{formError}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#00FFA3] via-[#00E5FF] to-[#38BDF8] px-6 py-3.5 text-sm font-bold text-[#04070D] shadow-[0_0_28px_rgba(0,255,163,0.24)] transition hover:scale-[1.01] hover:shadow-[0_0_36px_rgba(0,229,255,0.38)] sm:w-auto"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#00FFA3] via-[#00E5FF] to-[#38BDF8] px-6 py-3.5 text-sm font-bold text-[#04070D] shadow-[0_0_28px_rgba(0,255,163,0.24)] transition hover:scale-[1.01] hover:shadow-[0_0_36px_rgba(0,229,255,0.38)] active:scale-[0.99] sm:w-auto"
               >
                 <Send className="h-4 w-4" />
                 <span>{UI_COPY.contact.formSubmit[lang]}</span>
@@ -369,42 +463,57 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
               </span>
             </div>
 
-            {/* Instant Confirmation Box (Guarantees user always sees result even if browser blocks popup) */}
+            {/* Guaranteed Confirmation Card with Direct Links & Copy */}
             <AnimatePresence>
               {preparedBrief && (
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
+                  ref={confirmRef}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
-                  className="mt-4 rounded-2xl border border-cyber-green/45 bg-cyber-green/10 p-4"
+                  data-testid="whatsapp-ready-card"
+                  className="mt-4 rounded-2xl border border-cyber-green/50 bg-cyber-green/10 p-4 shadow-[0_0_30px_rgba(0,255,163,0.12)]"
                 >
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyber-green" />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold text-white">
                         {lang === "ar"
-                          ? "تم تجهيز رسالتك بنجاح! اضغط على الزر أدناه لفتح واتساب مباشرة:"
-                          : "Your message is ready! Click below to open WhatsApp directly:"}
+                          ? "تم تجهيز رسالتك بنجاح! اضغط لفتح واتساب وإرسالها مباشرة إلى حمزة سعدي:"
+                          : "Your message is ready! Click below to send it directly to Hamza Saadi on WhatsApp:"}
                       </p>
-                      <pre className="mt-2.5 max-h-36 overflow-auto whitespace-pre-wrap rounded-xl border border-white/10 bg-black/50 p-3 font-mono text-[11px] text-slate-200">
+                      <pre className="mt-2.5 max-h-40 overflow-auto whitespace-pre-wrap rounded-xl border border-white/10 bg-black/55 p-3 font-mono text-[11px] leading-relaxed text-slate-100">
                         {preparedBrief.text}
                       </pre>
-                      <div className="mt-3 flex flex-wrap gap-2.5">
+                      <div className="mt-3.5 flex flex-wrap gap-2.5">
                         <a
-                          href={preparedBrief.waUrl}
+                          href={preparedBrief.apiUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl bg-cyber-green px-4 py-2 text-xs font-bold text-[#04070D] transition hover:brightness-110"
+                          className="inline-flex items-center gap-2 rounded-xl bg-cyber-green px-4 py-2.5 text-xs font-bold text-[#04070D] transition hover:brightness-110"
                         >
                           <MessageCircle className="h-4 w-4" />
                           <span>
-                            {lang === "ar" ? "افتح واتساب وأرسل الآن" : "Open WhatsApp & Send"}
+                            {lang === "ar" ? "فتح تطبيق واتساب" : "Open WhatsApp App"}
                           </span>
                         </a>
+
+                        <a
+                          href={preparedBrief.webUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-xl border border-cyber-cyan/45 bg-cyber-cyan/15 px-4 py-2.5 text-xs font-bold text-cyber-cyan transition hover:bg-cyber-cyan/25"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          <span>
+                            {lang === "ar" ? "فتح واتساب ويب" : "Open WhatsApp Web"}
+                          </span>
+                        </a>
+
                         <button
                           type="button"
                           onClick={handleCopyMessage}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-black/40 px-4 py-2 text-xs font-semibold text-white transition hover:border-cyber-cyan hover:text-cyber-cyan"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-black/45 px-4 py-2.5 text-xs font-semibold text-white transition hover:border-cyber-green hover:text-cyber-green"
                         >
                           {copiedMsg ? (
                             <Check className="h-3.5 w-3.5 text-cyber-green" />
@@ -448,7 +557,7 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
 
         <div className="flex items-center gap-4">
           <a
-            href={PROFILE.whatsappUrl}
+            href={`https://api.whatsapp.com/send?phone=${WHATSAPP_DIGITS}`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-slate-400 transition hover:text-cyber-green"
