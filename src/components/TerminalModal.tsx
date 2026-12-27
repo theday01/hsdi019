@@ -13,6 +13,7 @@ interface TerminalModalProps {
   lang: Language;
   onClose: () => void;
   onToggleLang: () => void;
+  onToggleTheme: () => void;
   onOpenProject: (project: Project) => void;
 }
 
@@ -27,6 +28,7 @@ export function TerminalModal({
   lang,
   onClose,
   onToggleLang,
+  onToggleTheme,
   onOpenProject,
 }: TerminalModalProps) {
   const [input, setInput] = useState("");
@@ -89,13 +91,14 @@ export function TerminalModal({
           "  timeline         -> 2017 → 2026 career milestones",
           "  countries        -> 20 freelance client countries",
           "─── PROJECTS & SKILLS ─────────────────────────────",
-          "  ls / projects    -> List all 8 case studies",
-          "  open <id>        -> Open dossier (e.g. open souqpos)",
+          "  ls / projects    -> List all 14 case studies",
+          "  open <id>        -> Open dossier (e.g. open modatrack)",
           "  skills           -> Full 16+ language stack matrix",
           "─── CONTACT & UTILITY ─────────────────────────────",
           "  contact          -> Email, WhatsApp, LinkedIn, GitHub",
           "  email            -> Print direct email address",
           "  thanks           -> Note of gratitude from Hamza",
+          "  theme            -> Toggle Dark / Light mode",
           "  lang             -> Toggle Arabic RTL / English LTR",
           "  clear            -> Clear terminal screen",
           "  exit             -> Close CLI overlay",
@@ -189,6 +192,10 @@ export function TerminalModal({
           "  I have collaborated with since 2017. Ready to build with you now.",
         ]);
         break;
+      case "theme":
+        onToggleTheme();
+        append("accent", ["Toggled theme between Dark and Light mode."]);
+        break;
       case "lang":
         onToggleLang();
         append("output", [
@@ -268,7 +275,7 @@ export function TerminalModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-panel flex h-[500px] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-cyber-green/45 bg-[#040810]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85),0_0_40px_rgba(0,255,163,0.12)]"
+            className="terminal-keep-dark glass-panel flex h-[500px] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-cyber-green/45 bg-[#040810]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85),0_0_40px_rgba(0,255,163,0.12)]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 bg-[#070D19] px-4 py-3 font-mono text-xs">
@@ -322,6 +329,7 @@ export function TerminalModal({
                 "countries",
                 "timeline",
                 "contact",
+                "theme",
                 "thanks",
                 "lang",
               ].map((cmd) => (

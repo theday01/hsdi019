@@ -21,6 +21,7 @@
     background-color: #04070d;
     color: #e5eefb;
     scroll-behavior: smooth;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   body {
@@ -28,6 +29,7 @@
     color: #e5eefb;
     overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   html[dir="rtl"] body {
@@ -104,4 +106,229 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* =========================================================
+   LIGHT MODE (الوضع النهاري) — Clean Executive Daylight Pro
+   ========================================================= */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #f4f7fb !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] ::selection {
+  background: rgba(14, 165, 233, 0.2);
+  color: #0f172a;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.25);
+}
+
+html[data-theme="light"] .bg-obsidian,
+html[data-theme="light"] .bg-obsidian\/88,
+html[data-theme="light"] .bg-obsidian\/45,
+html[data-theme="light"] .bg-obsidian\/95 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html[data-theme="light"] .cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  opacity: 0.7;
+}
+
+html[data-theme="light"] .cyber-scanlines {
+  display: none;
+}
+
+html[data-theme="light"] .glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.98) 100%) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="light"] .cyber-gradient-text {
+  background: linear-gradient(95deg, #047857 0%, #0284c7 52%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-ink,
+html[data-theme="light"] .text-ink\/90,
+html[data-theme="light"] .text-slate-100,
+html[data-theme="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html[data-theme="light"] .text-slate-300,
+html[data-theme="light"] .text-muted {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-slate-400,
+html[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .text-cyber-green {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .text-cyber-cyan {
+  color: #0369a1 !important;
+}
+
+html[data-theme="light"] .text-cyber-purple {
+  color: #6d28d9 !important;
+}
+
+html[data-theme="light"] .text-cyber-amber {
+  color: #b45309 !important;
+}
+
+html[data-theme="light"] .bg-\[\#060B14\],
+html[data-theme="light"] .bg-\[\#060B14\]\/90,
+html[data-theme="light"] .bg-\[\#060B14\]\/95,
+html[data-theme="light"] .bg-\[\#060B15\]\/85,
+html[data-theme="light"] .bg-\[\#060C16\]\/90,
+html[data-theme="light"] .bg-\[\#060C16\]\/85,
+html[data-theme="light"] .bg-\[\#070C17\],
+html[data-theme="light"] .bg-\[\#070D19\],
+html[data-theme="light"] .bg-\[\#070D19\]\/80,
+html[data-theme="light"] .bg-\[\#050A13\],
+html[data-theme="light"] .bg-\[\#050A14\]\/75,
+html[data-theme="light"] .bg-\[\#050912\]\/95,
+html[data-theme="light"] .bg-\[\#070C16\],
+html[data-theme="light"] .bg-\[\#080E1A\] {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .bg-white\/5,
+html[data-theme="light"] .bg-white\/\[0\.02\],
+html[data-theme="light"] .bg-white\/\[0\.025\],
+html[data-theme="light"] .bg-white\/\[0\.03\],
+html[data-theme="light"] .bg-white\/\[0\.04\] {
+  background-color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .bg-white\/10 {
+  background-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .border-white\/5,
+html[data-theme="light"] .border-white\/8,
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/12,
+html[data-theme="light"] .border-white\/15,
+html[data-theme="light"] .border-white\/20 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Keep form inputs crisp white with dark ink in light mode */
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Keep code snippets & terminal intentionally dark for maximum developer readability */
+html[data-theme="light"] pre,
+html[data-theme="light"] .terminal-keep-dark {
+  background-color: #0b1220 !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="light"] pre *,
+html[data-theme="light"] .terminal-keep-dark .text-white {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .terminal-keep-dark .text-cyber-green {
+  color: #34d399 !important;
+}
+
+html[data-theme="light"] .terminal-keep-dark .text-cyber-cyan {
+  color: #38bdf8 !important;
+}
+
+html[data-theme="light"] .terminal-keep-dark .text-cyber-amber {
+  color: #fbbf24 !important;
+}
+
+html[data-theme="light"] .bg-black\/40,
+html[data-theme="light"] .bg-black\/45,
+html[data-theme="light"] .bg-black\/50,
+html[data-theme="light"] .bg-black\/55 {
+  background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] .bg-\[\#00FFA3\]\/12,
+html[data-theme="light"] .bg-cyber-green\/10,
+html[data-theme="light"] .bg-cyber-green\/12,
+html[data-theme="light"] .bg-cyber-green\/15 {
+  background-color: #ecfdf5 !important;
+}
+
+html[data-theme="light"] .bg-\[\#00E5FF\]\/12,
+html[data-theme="light"] .bg-cyber-cyan\/5,
+html[data-theme="light"] .bg-cyber-cyan\/8,
+html[data-theme="light"] .bg-cyber-cyan\/10,
+html[data-theme="light"] .bg-cyber-cyan\/12 {
+  background-color: #eff6ff !important;
+}
+
+html[data-theme="light"] .bg-\[\#A855F7\]\/14,
+html[data-theme="light"] .bg-cyber-purple\/10,
+html[data-theme="light"] .bg-cyber-purple\/12,
+html[data-theme="light"] .bg-cyber-purple\/15 {
+  background-color: #f5f3ff !important;
+}
+
+html[data-theme="light"] .bg-\[\#F59E0B\]\/14,
+html[data-theme="light"] .bg-cyber-amber\/10 {
+  background-color: #fffbeb !important;
+}
+
+html[data-theme="light"] .text-\[\#6EE7B7\],
+html[data-theme="light"] .text-\[\#A7F3D0\] {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .text-\[\#67E8F9\] {
+  color: #0369a1 !important;
+}
+
+html[data-theme="light"] .text-\[\#D8B4FE\],
+html[data-theme="light"] .text-\[\#E9D5FF\] {
+  color: #6d28d9 !important;
+}
+
+html[data-theme="light"] .text-\[\#FCD34D\] {
+  color: #b45309 !important;
+}
+
+/* Modal backdrop slightly lighter translucent slate in light mode */
+html[data-theme="light"] [role="dialog"] {
+  background-color: rgba(15, 23, 42, 0.55) !important;
 }

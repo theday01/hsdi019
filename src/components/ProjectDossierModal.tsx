@@ -109,34 +109,61 @@ export function ProjectDossierModal({
             {/* Top Dossier Header */}
             {(() => {
               const accent = ACCENT_STYLES[project.accent];
+              const isNewShotProject = [
+                "modatrack",
+                "winoptima",
+                "labguard",
+                "restopos",
+                "yumgo",
+                "madrasapro",
+              ].includes(project.id);
+
               const mockupSlides: {
                 kind: "screenshot" | "mockup";
                 variant: MockupVariant;
                 tag: { ar: string; en: string };
                 caption: { ar: string; en: string };
-              }[] = [
-                {
-                  kind: "screenshot",
-                  variant: "main",
-                  tag: { ar: "لقطة حقيقية للنظام", en: "LIVE APP SCREENSHOT" },
-                  caption: project.gallery[0]?.caption ?? project.subtitle,
-                },
-                {
-                  kind: "mockup",
-                  variant: "secondary",
-                  tag: { ar: "لوحة العمليات والتفاصيل", en: "OPERATIONS VIEW" },
-                  caption: project.gallery[1]?.caption ?? project.summary,
-                },
-                {
-                  kind: "mockup",
-                  variant: "workflow",
-                  tag: { ar: "سجل التطوير و CI", en: "GIT & CI PIPELINE" },
-                  caption: {
-                    ar: `ملخص أبرز التحسينات البرمجية وبنية المستودع لمشروع ${project.code} مع اجتياز الاختبارات الآلية.`,
-                    en: `Key engineering commits and passing CI build checks inside the ${project.code} repository.`,
-                  },
-                },
-              ];
+              }[] = isNewShotProject
+                ? [
+                    {
+                      kind: "screenshot",
+                      variant: "main",
+                      tag: { ar: "لقطة توضيحية للنظام", en: "ILLUSTRATIVE SCREENSHOT" },
+                      caption: project.gallery[0]?.caption ?? project.subtitle,
+                    },
+                    {
+                      kind: "mockup",
+                      variant: "workflow",
+                      tag: { ar: "سجل التطوير و CI", en: "GIT & CI PIPELINE" },
+                      caption: {
+                        ar: `ملخص أبرز التحسينات البرمجية وبنية المستودع لمشروع ${project.code} مع اجتياز الاختبارات الآلية.`,
+                        en: `Key engineering commits and passing CI build checks inside the ${project.code} repository.`,
+                      },
+                    },
+                  ]
+                : [
+                    {
+                      kind: "screenshot",
+                      variant: "main",
+                      tag: { ar: "لقطة حقيقية للنظام", en: "LIVE APP SCREENSHOT" },
+                      caption: project.gallery[0]?.caption ?? project.subtitle,
+                    },
+                    {
+                      kind: "mockup",
+                      variant: "secondary",
+                      tag: { ar: "لوحة العمليات والتفاصيل", en: "OPERATIONS VIEW" },
+                      caption: project.gallery[1]?.caption ?? project.summary,
+                    },
+                    {
+                      kind: "mockup",
+                      variant: "workflow",
+                      tag: { ar: "سجل التطوير و CI", en: "GIT & CI PIPELINE" },
+                      caption: {
+                        ar: `ملخص أبرز التحسينات البرمجية وبنية المستودع لمشروع ${project.code} مع اجتياز الاختبارات الآلية.`,
+                        en: `Key engineering commits and passing CI build checks inside the ${project.code} repository.`,
+                      },
+                    },
+                  ];
               const activeSlide = mockupSlides[selectedImageIdx] ?? mockupSlides[0];
 
               return (

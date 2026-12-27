@@ -1,17 +1,25 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Languages, Menu, Terminal, X } from "lucide-react";
+import { Languages, Menu, Moon, Sun, Terminal, X } from "lucide-react";
 import type { Language } from "@/types/portfolio";
 import { PROFILE, UI_COPY } from "@/data/profile";
 
 interface NavbarProps {
   lang: Language;
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
   onToggleLang: () => void;
   onOpenTerminal: () => void;
 }
 
-export function Navbar({ lang, onToggleLang, onOpenTerminal }: NavbarProps) {
+export function Navbar({
+  lang,
+  theme,
+  onToggleTheme,
+  onToggleLang,
+  onOpenTerminal,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -92,6 +100,24 @@ export function Navbar({ lang, onToggleLang, onOpenTerminal }: NavbarProps) {
           >
             <Terminal className="h-3.5 w-3.5" />
             <span>{UI_COPY.nav.terminal[lang]}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyber-amber/35 bg-cyber-amber/10 text-cyber-amber transition hover:border-cyber-amber hover:bg-cyber-amber/20"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={
+              theme === "dark"
+                ? lang === "ar"
+                  ? "الوضع النهاري"
+                  : "Light Mode"
+                : lang === "ar"
+                ? "الوضع الليلي"
+                : "Dark Mode"
+            }
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <button

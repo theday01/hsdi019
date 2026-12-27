@@ -96,6 +96,60 @@ const COMMIT_LOGS: Record<string, { repo: string; stack: string; commits: string
       "fix(logs): max-size rotation prevents disk full",
     ],
   },
+  modatrack: {
+    repo: "modatrack-apparel",
+    stack: "C# · .NET 8 · SQL · RFID",
+    commits: [
+      "feat(rfid): sliding-window EPC tag deduplication",
+      "perf(sql): covering index for 34-branch size matrix",
+      "feat(stock): auto size-gap replenishment orders",
+    ],
+  },
+  winoptima: {
+    repo: "winoptima-desktop",
+    stack: "C# WPF · C++ Win32",
+    commits: [
+      "sec(clean): strict allowlist skips user documents",
+      "feat(backup): auto System Restore Point pre-clean",
+      "perf(scan): async parallel SSD cache traversal",
+    ],
+  },
+  labguard: {
+    repo: "labguard-win",
+    stack: "Rust · C++ · PowerShell",
+    commits: [
+      "sec(gate): hard-block bare-metal host execution",
+      "feat(snap): SHA-256 policy backup & --restore",
+      "feat(timer): 120m watchdog auto re-lock task",
+    ],
+  },
+  restopos: {
+    repo: "restopos-kds",
+    stack: "TypeScript · PHP/Laravel · SQL",
+    commits: [
+      "feat(kds): live WebSocket kitchen prep timers",
+      "feat(bill): remainder-safe even & item split math",
+      "fix(print): persistent LAN ESC/POS retry queue",
+    ],
+  },
+  yumgo: {
+    repo: "yumgo-delivery",
+    stack: "Flutter · Kotlin · Node.js",
+    commits: [
+      "feat(geo): PostGIS 3km nearest-rider dispatch",
+      "feat(kitchen): repeating alert with 120s escalation",
+      "feat(eta): live prep-time + road duration sum",
+    ],
+  },
+  madrasapro: {
+    repo: "madrasapro-school",
+    stack: "PHP/Laravel · TypeScript · Flutter",
+    commits: [
+      "feat(cycles): polymorphic nursery/primary/middle grades",
+      "perf(pdf): queue 640 AR/FR bulletins in 18 sec",
+      "feat(parent): bus boarding & daily crèche alerts",
+    ],
+  },
 };
 
 function EngineeringWorkflowMockup({
@@ -145,6 +199,15 @@ export function ProjectMockup({
   variant = "main",
 }: ProjectMockupProps) {
   if (variant === "workflow") {
+    return <EngineeringWorkflowMockup projectId={projectId} lang={lang} />;
+  }
+
+  // For the 6 newly added projects, secondary slide uses the crisp workflow view fallback
+  if (
+    ["modatrack", "winoptima", "labguard", "restopos", "yumgo", "madrasapro"].includes(
+      projectId
+    )
+  ) {
     return <EngineeringWorkflowMockup projectId={projectId} lang={lang} />;
   }
 

@@ -17,16 +17,21 @@ import { TerminalModal } from "./TerminalModal";
 
 export function PortfolioApp() {
   const [lang, setLang] = useState<Language>("ar");
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [activeDomain, setActiveDomain] = useState<DomainId>("all");
   const [activeLanguage, setActiveLanguage] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [terminalOpen, setTerminalOpen] = useState(false);
 
-  // Sync HTML lang + dir cleanly for instant RTL/LTR switching
+  // Sync HTML lang + dir + theme cleanly for instant RTL/LTR and Dark/Light switching
   useEffect(() => {
     const saved = window.localStorage.getItem("portfolio_lang");
     if (saved === "ar" || saved === "en") {
       setLang(saved);
+    }
+    const savedTheme = window.localStorage.getItem("portfolio_theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setTheme(savedTheme);
     }
   }, []);
 
@@ -35,6 +40,11 @@ export function PortfolioApp() {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     window.localStorage.setItem("portfolio_lang", lang);
   }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("portfolio_theme", theme);
+  }, [theme]);
 
   // Global Ctrl+K / Cmd+K terminal launcher
   useEffect(() => {
@@ -65,6 +75,7 @@ export function PortfolioApp() {
   }, [activeDomain, activeLanguage]);
 
   const toggleLanguage = () => setLang((prev) => (prev === "ar" ? "en" : "ar"));
+  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
 
   const handleFilterByLanguage = (token: string) => {
     setActiveLanguage((prev) => (prev === token ? null : token));
@@ -90,6 +101,8 @@ export function PortfolioApp() {
 
       <Navbar
         lang={lang}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onToggleLang={toggleLanguage}
         onOpenTerminal={() => setTerminalOpen(true)}
       />
@@ -140,6 +153,7 @@ export function PortfolioApp() {
         lang={lang}
         onClose={() => setTerminalOpen(false)}
         onToggleLang={toggleLanguage}
+        onToggleTheme={toggleTheme}
         onOpenProject={(proj) => setSelectedProject(proj)}
       />
     </div>

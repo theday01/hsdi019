@@ -94,7 +94,7 @@ export function HeroSection({ lang, onOpenTerminal }: HeroSectionProps) {
         >
           <div
             dir="ltr"
-            className="glass-panel relative overflow-hidden rounded-2xl border border-cyber-cyan/30 shadow-[0_24px_60px_rgba(0,0,0,0.65),0_0_40px_rgba(0,229,255,0.08)]"
+            className="terminal-keep-dark glass-panel relative overflow-hidden rounded-2xl border border-cyber-cyan/30 shadow-[0_24px_60px_rgba(0,0,0,0.65),0_0_40px_rgba(0,229,255,0.08)]"
           >
             {/* Window Bar */}
             <div className="flex items-center justify-between border-b border-white/10 bg-[#060B14]/90 px-4 py-3">

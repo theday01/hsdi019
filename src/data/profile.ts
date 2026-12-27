@@ -197,10 +197,10 @@ export const UI_COPY = {
   },
   projects: {
     sectionTag: { ar: "// نماذج من مشاريع حقيقية", en: "// SELECTED REAL-WORLD PROJECTS" },
-    title: { ar: "8 مشاريع عملية موثّقة بالتفصيل التقني", en: "8 Practical Case Studies in Full Detail" },
+    title: { ar: "14 مشروعاً عملياً موثّقاً بالتفصيل التقني", en: "14 Practical Case Studies in Full Detail" },
     subtitle: {
-      ar: "هذه النماذج الثمانية تلخص أبرز القطاعات التي عملت عليها ضمن أكثر من 500 مشروع منجز مع شركة مغربية رائدة — بأرقام واقعية ومشاكل يومية حقيقية يعرفها كل عميل ومطور.",
-      en: "Eight realistic case studies representing the core sectors across 500+ projects delivered with a leading Moroccan company — grounded metrics and authentic day-to-day engineering challenges.",
+      ar: "هذه النماذج الـ 14 تلخص أبرز القطاعات التي عملت عليها ضمن أكثر من 500 مشروع منجز مع شركة مغربية رائدة — بأرقام واقعية ومشاكل يومية حقيقية يعرفها كل عميل ومطور.",
+      en: "Fourteen realistic case studies representing the core sectors across 500+ projects delivered with a leading Moroccan company — grounded metrics and authentic day-to-day engineering challenges.",
     },
     filterByLang: { ar: "تصفية باللغة:", en: "Active language:" },
     clearFilter: { ar: "مسح التصفية", en: "Clear" },
@@ -308,6 +308,10 @@ export const UI_COPY = {
     gratitude: {
       ar: "شكراً جزيلاً لوقتك واهتمامك بزيارة صفحتي. أقدّر ثقتك وأنا ممتن لكل عميل وفريق شاركني هذه الرحلة — وأنا جاهز الآن للتعاون معك في مشروعك القادم.",
       en: "Thank you sincerely for taking the time to visit my portfolio. I am deeply grateful to every client and team I have worked with — and I am ready to start working with you today.",
+    },
+    disclaimer: {
+      ar: "تنويه مهم: جميع المشاريع المعروضة ولقطات الشاشة في هذه الصفحة ليست المنتج النهائي الفعلي، وإنما هي نماذج توضيحية لإعطاء فكرة عامة وواضحة عن نوعية الأنظمة والأفكار التي أنجزتها وطريقة عملي.",
+      en: "Important note: The projects and screenshots displayed on this site are not the final production products; they serve as illustrative examples to convey a clear general idea of the systems I build and how I work.",
     },
     rights: {
       ar: "مبني بـ Next.js + TypeScript + Tailwind CSS",
