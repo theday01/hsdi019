@@ -9,6 +9,7 @@ import { HeroSection } from "./HeroSection";
 import { ProjectsSection } from "./ProjectsSection";
 import { ArsenalSection } from "./ArsenalSection";
 import { TimelineSection } from "./TimelineSection";
+import { FreelanceCountriesSection } from "./FreelanceCountriesSection";
 import { PrinciplesSection } from "./PrinciplesSection";
 import { ContactSection } from "./ContactSection";
 import { ProjectDossierModal } from "./ProjectDossierModal";
@@ -116,6 +117,8 @@ export function PortfolioApp() {
         />
 
         <TimelineSection lang={lang} />
+
+        <FreelanceCountriesSection lang={lang} />
 
         <PrinciplesSection lang={lang} />
 

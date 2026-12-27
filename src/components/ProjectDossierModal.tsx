@@ -13,6 +13,7 @@ import {
   Cpu,
   GitBranch,
   ImageIcon,
+  Info,
   Maximize2,
   Shield,
   Users,
@@ -243,6 +244,10 @@ export function ProjectDossierModal({
                               {selectedImageIdx + 1} / {mockupSlides.length}
                             </span>
                           </div>
+                          <p className="mb-3 flex items-center gap-1.5 text-xs text-slate-400">
+                            <Info className="h-3.5 w-3.5 shrink-0 text-cyber-cyan/80" />
+                            <span>{UI_COPY.projects.illustrativeNote[lang]}</span>
+                          </p>
 
                           <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#04070D]">
                             <div className="aspect-[16/9] w-full overflow-hidden">

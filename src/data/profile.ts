@@ -2,46 +2,51 @@ import type { BilingualText, DomainId } from "@/types/portfolio";
 
 /**
  * Editable developer identity config.
- * Replace these values with your own details before publishing to GitHub Pages.
+ * Updated with Hamza Saadi's real contact details and 2017 -> 2026 track record.
  */
 export const PROFILE = {
   handle: "HAMZA SAADI",
   terminalUser: "hamza@saadi-dev",
+  codingStartYear: 2017,
   name: {
     ar: "حمزة سعدي — مطور ومهندس برمجيات متكامل",
     en: "Hamza Saadi — Senior Full-Stack & Systems Engineer",
   } as BilingualText,
   roleTag: {
-    ar: "7+ سنوات خبرة · +500 مشروع منجز مع شركة مغربية رائدة · متعدد اللغات",
-    en: "7+ Years Experience · 500+ Projects Delivered with a Leading Moroccan Tech Company",
+    ar: "9+ سنوات خبرة (منذ 2017) · +500 مشروع مع شركة مغربية رائدة · متعدد اللغات",
+    en: "9+ Years Experience (Since 2017) · 500+ Projects w/ Leading Moroccan Tech Firm",
   } as BilingualText,
   location: {
     ar: "المغرب · متاح للعمل عن بُعد وعالمياً",
     en: "Morocco · Remote & Worldwide Collaboration",
   } as BilingualText,
   availability: {
-    ar: "متاح لمشاريع برمجية جادة واستشارات تقنية",
-    en: "Open to Real-World Projects & Technical Advisory",
+    ar: "متاح للعمل الآن فوراً — جاهز لمشروعك القادم",
+    en: "Available for Work Immediately — Ready for Your Next Project",
   } as BilingualText,
-  email: "contact@hamza-dev.io",
+  availableShort: {
+    ar: "متاح للعمل الآن فوراً",
+    en: "Available Now",
+  } as BilingualText,
+  email: "contactus24h24h@gmail.com",
   whatsapp: "+212 700-979284",
   whatsappUrl: "https://wa.me/212700979284",
   github: "https://github.com/theday01",
   linkedin: "https://www.linkedin.com/in/sdrh10",
   heroHeadline: {
-    ar: "أبني برمجيات عملية تحل مشاكل حقيقية — بخبرة 7 سنوات وأكثر من 500 مشروع منجز.",
-    en: "I build practical software that solves real business problems — backed by 7+ years and 500+ delivered projects.",
+    ar: "أبني برمجيات عملية تحل مشاكل حقيقية — بخبرة منذ 2017 وأكثر من 500 مشروع منجز.",
+    en: "I build practical software that solves real business problems — coding since 2017 with 500+ delivered projects.",
   } as BilingualText,
   heroSubheadline: {
-    ar: "على مدار 7 سنوات شاركت في إنجاز وإطلاق أكثر من 500 مشروع برمجي بالتعاون مع شركة مغربية رائدة، تشمل التجارة الإلكترونية ونقاط البيع، أنظمة ERP/CRM، الدفع الإلكتروني، التوصيل، التعليم، الصحة، والذكاء الاصطناعي العملي باستخدام لغات مثل TypeScript و C# و Go و Java و Python و Rust و Flutter.",
-    en: "Over 7 years, I have contributed to delivering 500+ software projects alongside a leading Moroccan technology company — spanning e-commerce & POS, ERP/CRM SaaS, payments, delivery tracking, education, healthcare, and applied AI across TypeScript, C#, Go, Java, Python, Rust, and Flutter.",
+    ar: "بدأت رحلتي في البرمجة منذ سنة 2017، وعلى مدار أكثر من 9 سنوات ساهمت في إنجاز وإطلاق +500 مشروع برمجي بالتعاون مع شركة مغربية رائدة ومع عملاء كمستقل حول العالم، عبر لغات وتقنيات متنوعة: TypeScript و PHP/Laravel و C# و Go و Java و Python و Rust و Ruby و C/C++ و SQL و Flutter.",
+    en: "I started programming in 2017, and over 9+ years I have contributed to delivering 500+ software projects alongside a leading Moroccan technology company and international freelance clients — spanning TypeScript, PHP/Laravel, C#, Go, Java, Python, Rust, Ruby, C/C++, SQL, and Flutter.",
   } as BilingualText,
 };
 
 export const STATS = [
   {
-    value: "7+",
-    label: { ar: "سنوات خبرة برمجية عملية", en: "Years Building Software" },
+    value: "9+",
+    label: { ar: "سنوات خبرة برمجية (منذ 2017)", en: "Years Coding (Since 2017)" },
     accent: "green" as const,
   },
   {
@@ -50,14 +55,61 @@ export const STATS = [
     accent: "cyan" as const,
   },
   {
-    value: "8+",
-    label: { ar: "لغات برمجة ومنظومات عمل أساسية", en: "Core Languages & Stacks" },
+    value: "16+",
+    label: { ar: "لغة برمجة ومنظومة عمل متقنة", en: "Languages & Core Stacks" },
     accent: "purple" as const,
   },
   {
-    value: "99.9%",
-    label: { ar: "متوسط استقرار الأنظمة الإنتاجية", en: "Avg Production Stability" },
+    value: "20",
+    label: { ar: "دولة تعاونت معها كمستقل", en: "Countries Served Globally" },
     accent: "amber" as const,
+  },
+];
+
+export const FREELANCE_REGIONS = [
+  {
+    id: "arab",
+    accent: "green" as const,
+    title: { ar: "المغرب والعالم العربي والخليج", en: "Morocco, Arab World & Gulf" },
+    subtitle: { ar: "تعاون مباشر بالعربية والفرنسية والإنجليزية", en: "Direct collaboration across MENA" },
+    countries: [
+      { code: "MA", ar: "المغرب", en: "Morocco" },
+      { code: "SA", ar: "السعودية", en: "Saudi Arabia" },
+      { code: "AE", ar: "الإمارات", en: "UAE" },
+      { code: "QA", ar: "قطر", en: "Qatar" },
+      { code: "KW", ar: "الكويت", en: "Kuwait" },
+      { code: "EG", ar: "مصر", en: "Egypt" },
+      { code: "JO", ar: "الأردن", en: "Jordan" },
+    ],
+  },
+  {
+    id: "europe",
+    accent: "cyan" as const,
+    title: { ar: "أوروبا", en: "Europe" },
+    subtitle: { ar: "تسليم مطابق لمعايير الجودة والخصوصية الأوروبية", en: "Delivery aligned with European quality & privacy standards" },
+    countries: [
+      { code: "FR", ar: "فرنسا", en: "France" },
+      { code: "ES", ar: "إسبانيا", en: "Spain" },
+      { code: "DE", ar: "ألمانيا", en: "Germany" },
+      { code: "BE", ar: "بلجيكا", en: "Belgium" },
+      { code: "NL", ar: "هولندا", en: "Netherlands" },
+      { code: "GB", ar: "المملكة المتحدة", en: "United Kingdom" },
+      { code: "CH", ar: "سويسرا", en: "Switzerland" },
+    ],
+  },
+  {
+    id: "asia_na",
+    accent: "purple" as const,
+    title: { ar: "آسيا وأمريكا الشمالية", en: "Asia & North America" },
+    subtitle: { ar: "تعاون مرن عن بُعد عبر المناطق الزمنية", en: "Flexible remote collaboration across time zones" },
+    countries: [
+      { code: "US", ar: "الولايات المتحدة", en: "United States" },
+      { code: "CA", ar: "كندا", en: "Canada" },
+      { code: "TR", ar: "تركيا", en: "Turkey" },
+      { code: "SG", ar: "سنغافورة", en: "Singapore" },
+      { code: "MY", ar: "ماليزيا", en: "Malaysia" },
+      { code: "JP", ar: "اليابان", en: "Japan" },
+    ],
   },
 ];
 
@@ -66,12 +118,12 @@ export const TRUST_PILLARS = [
     code: "01",
     accent: "green" as const,
     title: {
-      ar: "خبرة إنتاجية حقيقية (+500 مشروع)",
-      en: "Proven Delivery (500+ Projects)",
+      ar: "خبرة إنتاجية منذ 2017 (+500 مشروع)",
+      en: "Shipping Since 2017 (500+ Projects)",
     },
     description: {
-      ar: "العمل داخل شركة مغربية رائدة صقل قدرتي على تسليم الأنظمة بسرعة ونظام وجودة مستقرة مع عملاء مختلفين ومواعيد تسليم حقيقية.",
-      en: "Delivering at scale with a leading Moroccan software company built disciplined execution, reliable estimates, and calm handling of real client deadlines.",
+      ar: "العمل منذ 2017 ومع شركة مغربية رائدة صقل قدرتي على تسليم الأنظمة بسرعة ونظام وجودة مستقرة مع عملاء مختلفين ومواعيد حقيقية.",
+      en: "Building software since 2017 with a leading Moroccan firm honed disciplined execution, realistic estimates, and dependable production delivery.",
     },
   },
   {
@@ -90,7 +142,7 @@ export const TRUST_PILLARS = [
     code: "03",
     accent: "purple" as const,
     title: {
-      ar: "أداء وأمان وحماية بيانات العملاء",
+      ar: "أمان وحماية بيانات العملاء",
       en: "Security & Data Safety",
     },
     description: {
@@ -125,21 +177,22 @@ export const UI_COPY = {
   nav: {
     projects: { ar: "المشاريع", en: "Projects" },
     arsenal: { ar: "اللغات والمهارات", en: "Skills" },
-    timeline: { ar: "المسار المهني", en: "Experience" },
+    timeline: { ar: "المسار", en: "Experience" },
+    global: { ar: "دول التعاون", en: "Global" },
     principles: { ar: "لماذا يثقون بي", en: "Why Trust Me" },
     contact: { ar: "تواصل", en: "Contact" },
     terminal: { ar: "الطرفية", en: "CLI" },
   },
   hero: {
     statusOnline: {
-      ar: "7+ سنوات · +500 مشروع مع شركة مغربية رائدة",
-      en: "7+ YRS · 500+ PROJECTS W/ MOROCCAN TECH FIRM",
+      ar: "متاح للعمل الآن فوراً · منذ 2017 · +500 مشروع",
+      en: "AVAILABLE FOR WORK NOW · SINCE 2017 · 500+ PROJECTS",
     },
     ctaProjects: { ar: "استعرض المشاريع الواقعية", en: "Explore Real Projects" },
     ctaTerminal: { ar: "افتح الطرفية التفاعلية", en: "Open Interactive CLI" },
     readOnlyNote: {
-      ar: "عرض تقني خالص بدون أزرار تحميل: اضغط على أي مشروع لاستعراض صوره، فريق العمل، كيف تم بناؤه، والأدوات والمشاكل الواقعية التي واجهتنا.",
-      en: "Pure technical dossier mode (no downloads): click any project to inspect visuals, team credits, build phases, tooling, and real-world challenges.",
+      ar: "عرض تقني خالص بدون أزرار تحميل: اضغط على أي مشروع لاستعراض صوره التوضيحية، فريق العمل، كيف تم بناؤه، والأدوات والمشاكل الواقعية التي واجهتنا.",
+      en: "Pure technical dossier mode (no downloads): click any project to inspect illustrative visuals, team credits, build phases, tooling, and real-world challenges.",
     },
   },
   projects: {
@@ -157,6 +210,18 @@ export const UI_COPY = {
       ar: "لا توجد مشاريع مطابقة للتصفية الحالية.",
       en: "No projects match the active filter.",
     },
+    illustrativeNote: {
+      ar: "ملاحظة: لقطات الشاشة المعروضة هي واجهات توضيحية لشرح كل مشروع وبنيته، وليست المنتج النهائي الفعلي.",
+      en: "Note: The screenshots shown are illustrative previews to demonstrate each project, not the final production product.",
+    },
+  },
+  freelance: {
+    sectionTag: { ar: "// تعاون دولي كمستقل", en: "// FREELANCE WORLDWIDE" },
+    title: { ar: "دول اشتغلت مع عملائها عن بُعد (Freelance)", en: "Countries I Have Collaborated With" },
+    subtitle: {
+      ar: "على مدار عملي منذ 2017 تعاونت مع أصحاب شركات ومشاريع من العالم العربي والخليج وأوروبا وآسيا وأمريكا الشمالية بمرونة عالية في التواصل ومواعيد التسليم.",
+      en: "Since 2017, I have worked remotely with founders, SMEs, and engineering teams across MENA, Europe, Asia, and North America with reliable communication across time zones.",
+    },
   },
   modal: {
     dossierLabel: { ar: "ملف مشروع · للعرض فقط", en: "PROJECT DOSSIER · READ ONLY" },
@@ -170,7 +235,7 @@ export const UI_COPY = {
     },
     contextHeading: { ar: "المشكلة الواقعية وهدف المشروع", en: "Real Problem & Project Goal" },
     keyMetricsHeading: { ar: "أرقام ونتائج واقعية", en: "Measured Real-World Metrics" },
-    galleryHeading: { ar: "صور النظام وبيئة العمل", en: "System & Team Visuals" },
+    galleryHeading: { ar: "واجهات توضيحية للمشروع", en: "Illustrative System Visuals" },
     zoomHint: { ar: "تكبير الصورة", en: "Expand" },
     archHeading: { ar: "مخطط المعمارية وتدفق البيانات", en: "System Architecture & Data Flow" },
     processHeading: { ar: "كيف تم تنفيذ المشروع خطوة بخطوة", en: "Step-by-Step Build Process" },
@@ -192,19 +257,19 @@ export const UI_COPY = {
   },
   arsenal: {
     sectionTag: { ar: "// اللغات والتقنيات المستخدمة فعلياً", en: "// PRACTICAL TECH STACK" },
-    title: { ar: "متعدد اللغات حسب حاجة كل مشروع", en: "Polyglot Skills Grounded in Delivery" },
+    title: { ar: "أكثر من 16 لغة وتقنية حسب حاجة كل مشروع", en: "16+ Languages & Stacks Grounded in Delivery" },
     subtitle: {
-      ar: "اضغط على أي لغة أو تقنية لتصفية المشاريع المبنية بها مباشرة.",
+      ar: "اضغط على أي لغة أو تقنية لتصفية المشاريع المرتبطة بها مباشرة.",
       en: "Click any language or tool to filter the matching projects above.",
     },
     yrs: { ar: "سنوات", en: "yrs" },
   },
   timeline: {
-    sectionTag: { ar: "// السجل المهني 2019 → 2026", en: "// EXPERIENCE LOG 2019 → 2026" },
-    title: { ar: "7 سنوات من العمل الفعلي وتسليم +500 مشروع", en: "7 Years of Shipping Real Products" },
+    sectionTag: { ar: "// السجل المهني 2017 → 2026", en: "// EXPERIENCE LOG 2017 → 2026" },
+    title: { ar: "9+ سنوات من العمل الفعلي وتسليم +500 مشروع", en: "9+ Years of Shipping Real Products" },
     subtitle: {
-      ar: "تدرج واقعي من تطوير المتاجر والمواقع إلى قيادة أنظمة الشركات والتطبيقات والدفع والذكاء الاصطناعي بالتعاون مع شركة مغربية رائدة.",
-      en: "A practical progression from web platforms to ERP/SaaS, payments, mobile delivery apps, and applied AI alongside a leading Moroccan software firm.",
+      ar: "تدرج واقعي بدأ منذ سنة 2017 من أساسيات الويب وتطبيقات الشركات إلى قيادة مشاريع متكاملة مع شركة مغربية رائدة وعملاء دوليين.",
+      en: "A practical journey starting in 2017 — growing from web foundations into full-scale systems delivered with a leading Moroccan firm and global clients.",
     },
   },
   principles: {
@@ -213,16 +278,17 @@ export const UI_COPY = {
   },
   contact: {
     sectionTag: { ar: "// تواصل مباشر لمشروعك القادم", en: "// START A CONVERSATION" },
-    title: { ar: "تحتاج مطوراً متمكناً لتنفيذ مشروع حقيقي؟", en: "Need a Proven Engineer for Your Next Project?" },
+    title: { ar: "تحتاج مطوراً متمكناً وجاهزاً للعمل الآن؟", en: "Need a Proven Engineer Ready to Start Now?" },
     subtitle: {
-      ar: "تواصل معي مباشرة عبر واتساب، لينكدين، أو جيت هوب، أو جهّز تفاصيل مشروعك لإرسالها فوراً.",
-      en: "Reach me directly on WhatsApp, LinkedIn, or GitHub, or send a structured project brief.",
+      ar: "أنا متاح للعمل الفوري — تواصل معي مباشرة عبر واتساب أو البريد الإلكتروني أو لينكدين أو جيت هوب.",
+      en: "I am available immediately — reach out via WhatsApp, email, LinkedIn, or GitHub.",
     },
     whatsappLabel: { ar: "واتساب مباشر", en: "WhatsApp Direct" },
     whatsappSend: { ar: "إرسال التفاصيل عبر واتساب", en: "Send Brief via WhatsApp" },
+    emailLabel: { ar: "البريد الإلكتروني", en: "Direct Email" },
     linkedinLabel: { ar: "لينكدين", en: "LinkedIn" },
     githubLabel: { ar: "جيت هوب", en: "GitHub" },
-    copyEmail: { ar: "نسخ الرقم", en: "Copy Number" },
+    copyEmail: { ar: "نسخ", en: "Copy" },
     copied: { ar: "تم النسخ!", en: "Copied!" },
     formName: { ar: "الاسم / الشركة", en: "Name / Company" },
     formEmail: { ar: "البريد الإلكتروني أو رقم الهاتف", en: "Email or Phone Number" },
@@ -230,18 +296,26 @@ export const UI_COPY = {
     formMessage: { ar: "اشرح فكرة المشروع أو المشكلة باختصار", en: "Project Details & Goals" },
     formSubmit: { ar: "إرسال الرسالة عبر واتساب", en: "Send Brief on WhatsApp" },
     formNote: {
-      ar: "الموقع ثابت على GitHub Pages؛ الضغط على الإرسال يفتح محادثة واتساب جاهزة برسالتك مباشرة.",
-      en: "This site is a static GitHub Pages export; submitting opens a pre-filled WhatsApp chat directly.",
+      ar: "الموقع ثابت على GitHub Pages؛ عند الضغط يتم فتح واتساب مباشرة برسالتك مع بطاقة تأكيد ونسخ سريع.",
+      en: "This site is a static GitHub Pages export; submitting opens WhatsApp directly with an instant confirmation card and copy option.",
     },
   },
   footer: {
+    craftedBy: {
+      ar: "طُوّر وصُمّم هذا الموقع بالكامل بواسطة حمزة سعدي (Hamza Saadi) بكل حب — لعرض خبراتي ومشاريعي الواقعية منذ 2017، وتسهيل تواصلك المباشر معي لبناء مشاريع برمجية موثوقة ومفيدة.",
+      en: "Designed and engineered by Hamza Saadi with love — built to document my real-world software journey since 2017 and make it easy for clients and teams to connect directly.",
+    },
+    gratitude: {
+      ar: "شكراً جزيلاً لوقتك واهتمامك بزيارة صفحتي. أقدّر ثقتك وأنا ممتن لكل عميل وفريق شاركني هذه الرحلة — وأنا جاهز الآن للتعاون معك في مشروعك القادم.",
+      en: "Thank you sincerely for taking the time to visit my portfolio. I am deeply grateful to every client and team I have worked with — and I am ready to start working with you today.",
+    },
     rights: {
-      ar: "مبني بـ Next.js (Static Export) + TypeScript + Tailwind CSS.",
-      en: "Built with Next.js (Static Export) + TypeScript + Tailwind CSS.",
+      ar: "مبني بـ Next.js + TypeScript + Tailwind CSS",
+      en: "Built with Next.js + TypeScript + Tailwind CSS",
     },
     status: {
-      ar: "جاهز للنشر على GitHub Pages",
-      en: "GitHub Pages Ready",
+      ar: "متاح للعمل الآن فوراً",
+      en: "Available for Work Now",
     },
   },
 };

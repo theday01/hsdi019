@@ -2,13 +2,13 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hamza Saadi | حمزة سعدي — Senior Software Engineer",
+  title: "Hamza Saadi | حمزة سعدي — Senior Software Engineer (Since 2017)",
   description:
-    "Portfolio of Hamza Saadi (حمزة سعدي): 7+ years experience and 500+ projects delivered with a leading Moroccan tech company across TypeScript, C#, Go, Java, Python, Rust & Flutter.",
+    "Portfolio of Hamza Saadi (حمزة سعدي): 9+ years coding since 2017 and 500+ projects delivered with a leading Moroccan tech company and clients in 20 countries.",
   openGraph: {
-    title: "Hamza Saadi | حمزة سعدي — Software Engineer",
+    title: "Hamza Saadi | حمزة سعدي — Available for Work Now",
     description:
-      "7+ years building real-world e-commerce, ERP/HR SaaS, fintech, delivery, healthcare, EdTech, and applied AI software.",
+      "9+ years building real-world e-commerce, ERP/HR SaaS, fintech, delivery, healthcare, EdTech, and applied AI software across 16+ languages.",
     type: "website",
   },
 };

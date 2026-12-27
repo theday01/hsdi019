@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Terminal, X } from "lucide-react";
 import type { Language, Project } from "@/types/portfolio";
-import { PROFILE } from "@/data/profile";
+import { FREELANCE_REGIONS, PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
+import { TIMELINE } from "@/data/skills";
 
 interface TerminalModalProps {
   open: boolean;
@@ -17,7 +18,7 @@ interface TerminalModalProps {
 
 interface LogEntry {
   id: number;
-  type: "input" | "output" | "error";
+  type: "input" | "output" | "error" | "accent";
   lines: string[];
 }
 
@@ -29,13 +30,22 @@ export function TerminalModal({
   onOpenProject,
 }: TerminalModalProps) {
   const [input, setInput] = useState("");
+  const [cmdHistory, setCmdHistory] = useState<string[]>([]);
+  const [historyIdx, setHistoryIdx] = useState(-1);
   const [history, setHistory] = useState<LogEntry[]>([
     {
       id: 1,
+      type: "accent",
+      lines: [
+        "Hamza Saadi Interactive CLI v9.0 (Coding since 2017 · 500+ projects)",
+        "Status: ● AVAILABLE FOR WORK IMMEDIATELY",
+      ],
+    },
+    {
+      id: 2,
       type: "output",
       lines: [
-        "Hamza Saadi Interactive Dossier CLI v7.0",
-        "Type 'help' to list available commands. Try 'ls' or 'open souqpos'.",
+        "Type 'help' for all commands. Use ↑ / ↓ arrows for command history.",
       ],
     },
   ]);
@@ -55,6 +65,9 @@ export function TerminalModal({
   const runCommand = (raw: string) => {
     const trimmed = raw.trim();
     if (!trimmed) return;
+    setCmdHistory((prev) => [trimmed, ...prev.slice(0, 29)]);
+    setHistoryIdx(-1);
+
     const [cmd, ...args] = trimmed.toLowerCase().split(/\s+/);
     const arg = args.join(" ");
 
@@ -69,23 +82,67 @@ export function TerminalModal({
     switch (cmd) {
       case "help":
         append("output", [
-          "Available commands:",
-          "  whoami           -> Engineer profile & core focus",
-          "  ls / projects    -> List all 8 technical dossiers",
-          "  open <id>        -> Launch project dossier (e.g. open souqpos)",
-          "  skills           -> Show polyglot stack matrix",
-          "  contact          -> Display contact channel",
+          "─── PROFILE & STATUS ──────────────────────────────",
+          "  whoami           -> Engineer profile (since 2017)",
+          "  status           -> Live availability for work",
+          "  uptime           -> Years of active coding",
+          "  timeline         -> 2017 → 2026 career milestones",
+          "  countries        -> 20 freelance client countries",
+          "─── PROJECTS & SKILLS ─────────────────────────────",
+          "  ls / projects    -> List all 8 case studies",
+          "  open <id>        -> Open dossier (e.g. open souqpos)",
+          "  skills           -> Full 16+ language stack matrix",
+          "─── CONTACT & UTILITY ─────────────────────────────",
+          "  contact          -> Email, WhatsApp, LinkedIn, GitHub",
+          "  email            -> Print direct email address",
+          "  thanks           -> Note of gratitude from Hamza",
           "  lang             -> Toggle Arabic RTL / English LTR",
-          "  clear            -> Clear terminal output",
+          "  clear            -> Clear terminal screen",
           "  exit             -> Close CLI overlay",
         ]);
         break;
       case "whoami":
         append("output", [
-          `${PROFILE.name.en} (7+ yrs)`,
-          "Track Record: 500+ projects delivered with a leading Moroccan tech firm",
-          "Sectors: E-Commerce/POS | ERP/HR SaaS | Payments | Delivery | Health | EdTech | AI",
+          `${PROFILE.name.en} / حمزة سعدي`,
+          "Started coding : 2017 (9+ years hands-on experience)",
+          "Track Record   : 500+ projects delivered w/ a leading Moroccan tech firm",
+          "Global Reach   : Freelance collaborations across 20 countries",
+          "Availability   : ● AVAILABLE FOR WORK IMMEDIATELY",
         ]);
+        break;
+      case "status":
+      case "available":
+        append("accent", [
+          "● STATUS: AVAILABLE FOR WORK IMMEDIATELY",
+          "  Accepting: Full-Stack, Backend/ERP, Mobile, AI Automation & DevOps",
+          `  Direct   : ${PROFILE.email} | WhatsApp ${PROFILE.whatsapp}`,
+        ]);
+        break;
+      case "uptime":
+      case "since":
+        append("output", [
+          "  Coding since : 2017-01-01",
+          `  Experience   : ${new Date().getFullYear() - 2017}+ years in production`,
+          "  Delivered    : 500+ real-world software projects",
+          "  Stability    : 99.9% avg SLA across client environments",
+        ]);
+        break;
+      case "timeline":
+        append(
+          "output",
+          TIMELINE.map(
+            (t) => `  [${t.year}]  ${t.role.en}\n                -> ${t.languages.join(", ")}`
+          )
+        );
+        break;
+      case "countries":
+      case "global":
+        append(
+          "output",
+          FREELANCE_REGIONS.map(
+            (r) => `  ${r.title.en}:\n    ${r.countries.map((c) => `${c.en} (${c.code})`).join(" · ")}`
+          )
+        );
         break;
       case "ls":
       case "projects":
@@ -93,26 +150,43 @@ export function TerminalModal({
           "output",
           PROJECTS.map(
             (p) =>
-              `  ${p.code}  ${p.id.padEnd(14, " ")} [${p.primaryLanguages.slice(0, 3).join(", ")}]  ${p.year}`
+              `  ${p.code}  ${p.id.padEnd(12, " ")} [${p.primaryLanguages.slice(0, 3).join(", ")}]  ${p.year}`
           )
         );
         break;
       case "skills":
+      case "stack":
         append("output", [
-          "  Web / E-Commerce: TypeScript, Next.js, React, Node.js, Redis",
-          "  ERP / Pay / Med : C#/.NET 8, Go, Java/Spring Boot, PostgreSQL, Kafka",
-          "  Delivery Mobile : Flutter/Dart, Kotlin, Swift, SQLite (Offline)",
-          "  Practical AI    : Python, FastAPI, PyTorch, OpenCV, OCR",
-          "  Cloud / Ops     : Rust, Docker, Kubernetes, Terraform, AWS",
+          "  Web & APIs      : TypeScript/JS, PHP/Laravel, Next.js, React, Node.js,",
+          "                    HTML5/CSS3/Sass/Tailwind, Ruby on Rails, GraphQL/REST",
+          "  Backend & Data  : SQL (PostgreSQL/MySQL/SQL Server), C#/.NET 8, Go,",
+          "                    Java/Spring Boot, C/C++, Kafka, Redis",
+          "  Mobile          : Flutter/Dart, Kotlin, Swift, SQLite Offline Sync",
+          "  Practical AI    : Python, FastAPI, PyTorch, OpenCV / OCR",
+          "  Cloud & DevOps  : Rust, Bash/Shell Scripting, Docker, Kubernetes, Terraform, AWS",
+        ]);
+        break;
+      case "email":
+        append("accent", [
+          `  Direct Email : ${PROFILE.email}`,
+          `  Mailto Link  : mailto:${PROFILE.email}`,
         ]);
         break;
       case "contact":
         append("output", [
           `  Name     : ${PROFILE.name.en} / حمزة سعدي`,
+          `  Email    : ${PROFILE.email}`,
           `  WhatsApp : ${PROFILE.whatsapp} (${PROFILE.whatsappUrl})`,
           `  LinkedIn : ${PROFILE.linkedin}`,
           `  GitHub   : ${PROFILE.github}`,
           `  Status   : ${PROFILE.availability.en}`,
+        ]);
+        break;
+      case "thanks":
+        append("accent", [
+          "  Thank you sincerely for exploring my portfolio!",
+          "  Built with love by Hamza Saadi — grateful to every client and team",
+          "  I have collaborated with since 2017. Ready to build with you now.",
         ]);
         break;
       case "lang":
@@ -127,7 +201,7 @@ export function TerminalModal({
         );
         if (!match) {
           append("error", [
-            `Dossier '${arg || "(empty)"}' not found. Run 'ls' for valid project IDs.`,
+            `Project '${arg || "(empty)"}' not found. Run 'ls' for valid project IDs.`,
           ]);
         } else {
           append("output", [`Opening dossier ${match.code} (${match.id})...`]);
@@ -155,6 +229,26 @@ export function TerminalModal({
     setInput("");
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (cmdHistory.length === 0) return;
+      const next = Math.min(historyIdx + 1, cmdHistory.length - 1);
+      setHistoryIdx(next);
+      setInput(cmdHistory[next]);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (historyIdx <= 0) {
+        setHistoryIdx(-1);
+        setInput("");
+      } else {
+        const next = historyIdx - 1;
+        setHistoryIdx(next);
+        setInput(cmdHistory[next]);
+      }
+    }
+  };
+
   return (
     <AnimatePresence>
       {open && (
@@ -174,13 +268,13 @@ export function TerminalModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-panel flex h-[480px] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-cyber-green/45 bg-[#040810]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85),0_0_40px_rgba(0,255,163,0.12)]"
+            className="glass-panel flex h-[500px] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-cyber-green/45 bg-[#040810]/95 shadow-[0_24px_80px_rgba(0,0,0,0.85),0_0_40px_rgba(0,255,163,0.12)]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 bg-[#070D19] px-4 py-3 font-mono text-xs">
               <div className="flex items-center gap-2 text-cyber-green">
                 <Terminal className="h-4 w-4" />
-                <span>{PROFILE.terminalUser} — interactive-cli</span>
+                <span>{PROFILE.terminalUser} — interactive-cli v9.0</span>
               </div>
               <button
                 type="button"
@@ -202,6 +296,8 @@ export function TerminalModal({
                       className={
                         entry.type === "input"
                           ? "font-semibold text-cyber-green"
+                          : entry.type === "accent"
+                          ? "whitespace-pre-wrap text-cyber-cyan"
                           : entry.type === "error"
                           ? "text-rose-400"
                           : "whitespace-pre-wrap text-slate-200"
@@ -217,18 +313,27 @@ export function TerminalModal({
 
             {/* Quick Suggestion Pills */}
             <div className="flex flex-wrap gap-1.5 border-t border-white/8 bg-[#060B15] px-4 py-2 font-mono text-[11px]">
-              {["ls", "whoami", "skills", "open souqpos", "open mizanerp", "open wassel", "lang"].map(
-                (cmd) => (
-                  <button
-                    key={cmd}
-                    type="button"
-                    onClick={() => runCommand(cmd)}
-                    className="rounded border border-cyber-cyan/25 bg-cyber-cyan/8 px-2 py-0.5 text-cyber-cyan transition hover:border-cyber-green hover:text-cyber-green"
-                  >
-                    {cmd}
-                  </button>
-                )
-              )}
+              {[
+                "help",
+                "status",
+                "whoami",
+                "ls",
+                "skills",
+                "countries",
+                "timeline",
+                "contact",
+                "thanks",
+                "lang",
+              ].map((cmd) => (
+                <button
+                  key={cmd}
+                  type="button"
+                  onClick={() => runCommand(cmd)}
+                  className="rounded border border-cyber-cyan/25 bg-cyber-cyan/8 px-2 py-0.5 text-cyber-cyan transition hover:border-cyber-green hover:text-cyber-green"
+                >
+                  {cmd}
+                </button>
+              ))}
             </div>
 
             {/* Input Line */}
@@ -242,7 +347,8 @@ export function TerminalModal({
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="type command (help, ls, open souqpos)..."
+                onKeyDown={handleKeyDown}
+                placeholder="type command (help, status, countries, open souqpos)..."
                 className="flex-1 bg-transparent text-white placeholder:text-slate-600 focus:outline-none"
                 autoComplete="off"
                 spellCheck={false}

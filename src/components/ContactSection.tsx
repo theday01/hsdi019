@@ -12,7 +12,9 @@ import {
   ExternalLink,
   Github,
   Globe2,
+  Heart,
   Linkedin,
+  Mail,
   MessageCircle,
   Send,
   Sparkles,
@@ -57,6 +59,7 @@ async function copyToClipboard(text: string): Promise<boolean> {
 
 export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedMsg, setCopiedMsg] = useState(false);
   const [name, setName] = useState("");
   const [replyContact, setReplyContact] = useState("");
@@ -78,6 +81,13 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
     if (await copyToClipboard(PROFILE.whatsapp)) {
       setCopiedPhone(true);
       setTimeout(() => setCopiedPhone(false), 2200);
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    if (await copyToClipboard(PROFILE.email)) {
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
     }
   };
 
@@ -211,10 +221,53 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
                 {UI_COPY.contact.subtitle[lang]}
               </p>
 
+              {/* Immediate Availability Pill */}
+              <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-cyber-green/40 bg-cyber-green/12 px-4 py-2.5 text-xs font-bold text-cyber-green">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyber-green opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyber-green" />
+                </span>
+                <span>{PROFILE.availability[lang]}</span>
+              </div>
+
+              {/* Direct Email Card */}
+              <div
+                dir="ltr"
+                className="mt-4 flex items-center justify-between gap-2 rounded-2xl border border-cyber-cyan/35 bg-[#060C16]/90 p-4 transition hover:border-cyber-cyan/70"
+              >
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="flex min-w-0 items-center gap-3 text-white transition hover:text-cyber-cyan"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyber-cyan/40 bg-cyber-cyan/12 text-cyber-cyan">
+                    <Mail className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-cyber-cyan">
+                      {UI_COPY.contact.emailLabel[lang]}
+                    </span>
+                    <span className="block truncate font-mono text-xs font-bold text-white sm:text-sm">
+                      {PROFILE.email}
+                    </span>
+                  </div>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-cyber-cyan/35 bg-cyber-cyan/10 px-3 py-2 font-mono text-xs font-semibold text-cyber-cyan transition hover:bg-cyber-cyan/20"
+                >
+                  {copiedEmail ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>
+                    {copiedEmail ? UI_COPY.contact.copied[lang] : UI_COPY.contact.copyEmail[lang]}
+                  </span>
+                </button>
+              </div>
+
               {/* Direct WhatsApp Card */}
               <div
                 dir="ltr"
-                className="mt-7 flex items-center justify-between gap-2 rounded-2xl border border-cyber-green/35 bg-[#060C16]/90 p-4 shadow-[0_0_24px_rgba(0,255,163,0.08)] transition hover:border-cyber-green/65"
+                className="mt-3.5 flex items-center justify-between gap-2 rounded-2xl border border-cyber-green/35 bg-[#060C16]/90 p-4 shadow-[0_0_24px_rgba(0,255,163,0.08)] transition hover:border-cyber-green/65"
               >
                 <a
                   href={`https://api.whatsapp.com/send?phone=${WHATSAPP_DIGITS}`}
@@ -544,45 +597,72 @@ export function ContactSection({ lang, onOpenTerminal }: ContactSectionProps) {
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-8 text-xs text-muted sm:flex-row">
-        <div className="flex items-center gap-2.5 font-mono">
-          <span className="h-2 w-2 rounded-full bg-cyber-green" />
-          <span className="font-semibold text-white">
-            {lang === "ar" ? "حمزة سعدي · Hamza Saadi" : "Hamza Saadi"}
-          </span>
-          <span className="text-slate-600">|</span>
-          <span>{UI_COPY.footer.status[lang]}</span>
+      {/* Upgraded Heartfelt Footer */}
+      <footer className="mt-16 overflow-hidden rounded-3xl border border-white/10 bg-[#060B15]/85 p-6 backdrop-blur-md sm:p-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyber-green/35 bg-cyber-green/10 px-3.5 py-1 text-xs font-semibold text-cyber-green">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-cyber-green" />
+            <span>{PROFILE.availability[lang]}</span>
+          </div>
+
+          <p className="mt-5 text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+            {UI_COPY.footer.craftedBy[lang]}
+          </p>
+
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            {UI_COPY.footer.gratitude[lang]}
+          </p>
+
+          <p className="mt-4 inline-flex items-center justify-center gap-1.5 font-mono text-xs font-semibold text-cyber-cyan">
+            <span>{lang === "ar" ? "صُمّم وطُوّر بكل حب" : "Crafted with love"}</span>
+            <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
+            <span>{lang === "ar" ? "— حمزة سعدي (2017 → 2026)" : "— Hamza Saadi (2017 → 2026)"}</span>
+          </p>
         </div>
 
-        <div className="flex items-center gap-4">
-          <a
-            href={`https://api.whatsapp.com/send?phone=${WHATSAPP_DIGITS}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-400 transition hover:text-cyber-green"
-            aria-label="WhatsApp"
-          >
-            <MessageCircle className="h-4 w-4" />
-          </a>
-          <a
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-400 transition hover:text-cyber-cyan"
-            aria-label="LinkedIn"
-          >
-            <Linkedin className="h-4 w-4" />
-          </a>
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-400 transition hover:text-white"
-            aria-label="GitHub"
-          >
-            <Github className="h-4 w-4" />
-          </a>
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-muted sm:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 font-mono">
+            <span className="font-semibold text-white">Hamza Saadi</span>
+            <span className="text-slate-600">|</span>
+            <span>{UI_COPY.footer.rights[lang]}</span>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="text-slate-400 transition hover:text-cyber-cyan"
+              aria-label="Email"
+            >
+              <Mail className="h-4 w-4" />
+            </a>
+            <a
+              href={`https://api.whatsapp.com/send?phone=${WHATSAPP_DIGITS}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 transition hover:text-cyber-green"
+              aria-label="WhatsApp"
+            >
+              <MessageCircle className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 transition hover:text-cyber-cyan"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 transition hover:text-white"
+              aria-label="GitHub"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </footer>
     </section>

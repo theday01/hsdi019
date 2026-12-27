@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Layers, Users, X } from "lucide-react";
+import { ArrowUpRight, Info, Layers, Users, X } from "lucide-react";
 import type { DomainId, Language, Project } from "@/types/portfolio";
 import { DOMAIN_LABELS, UI_COPY } from "@/data/profile";
 import { ACCENT_STYLES } from "@/lib/accent";
@@ -44,6 +44,10 @@ export function ProjectsSection({
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
             {UI_COPY.projects.subtitle[lang]}
+          </p>
+          <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300">
+            <Info className="h-3.5 w-3.5 shrink-0 text-cyber-cyan" />
+            <span>{UI_COPY.projects.illustrativeNote[lang]}</span>
           </p>
         </div>
 

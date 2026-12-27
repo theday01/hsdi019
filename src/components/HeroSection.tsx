@@ -13,10 +13,10 @@ interface HeroSectionProps {
 
 const BOOT_LINES = [
   { key: "user", value: "hamza@saadi-dev (Hamza Saadi)", color: "text-cyber-green" },
-  { key: "experience", value: "7+ years · 500+ projects (Moroccan tech firm)", color: "text-cyber-cyan" },
-  { key: "languages", value: "TS/JS · C# · Go · Java · Python · Rust · Flutter", color: "text-ink" },
-  { key: "sectors", value: "E-Commerce · ERP/HR · Fintech · Delivery · Health · EdTech", color: "text-cyber-purple" },
-  { key: "mode", value: "READ_ONLY_DOSSIER // 8 REAL CASE STUDIES", color: "text-cyber-amber" },
+  { key: "status", value: "AVAILABLE FOR WORK IMMEDIATELY", color: "text-cyber-green" },
+  { key: "since", value: "2017 -> 2026 (9+ years · 500+ projects)", color: "text-cyber-cyan" },
+  { key: "languages", value: "TS/JS · PHP · C# · Go · Java · Python · Rust · Ruby · C++ · SQL", color: "text-ink" },
+  { key: "email", value: "contactus24h24h@gmail.com", color: "text-cyber-amber" },
 ];
 
 export function HeroSection({ lang, onOpenTerminal }: HeroSectionProps) {
@@ -45,11 +45,11 @@ export function HeroSection({ lang, onOpenTerminal }: HeroSectionProps) {
           <h1 className="mt-6 text-3xl font-extrabold leading-[1.22] tracking-tight text-white sm:text-4xl lg:text-[3.1rem]">
             {lang === "ar" ? (
               <>
-                أبني <span className="cyber-gradient-text">أنظمة برمجية عالية الاعتمادية</span> عبر لغات متعددة — من النواة إلى السحابة.
+                أبني <span className="cyber-gradient-text">أنظمة برمجية عالية الاعتمادية</span> منذ 2017 — خبرة 9+ سنوات وأكثر من 500 مشروع.
               </>
             ) : (
               <>
-                I engineer <span className="cyber-gradient-text">resilient, high-throughput systems</span> across polyglot stacks — from kernel to cloud.
+                I engineer <span className="cyber-gradient-text">resilient, real-world software</span> since 2017 — 9+ years &amp; 500+ projects.
               </>
             )}
           </h1>

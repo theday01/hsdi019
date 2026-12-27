@@ -26,7 +26,7 @@ export function Navbar({ lang, onToggleLang, onOpenTerminal }: NavbarProps) {
     { href: "#projects", label: UI_COPY.nav.projects[lang] },
     { href: "#arsenal", label: UI_COPY.nav.arsenal[lang] },
     { href: "#timeline", label: UI_COPY.nav.timeline[lang] },
-    { href: "#principles", label: UI_COPY.nav.principles[lang] },
+    { href: "#global", label: UI_COPY.nav.global[lang] },
     { href: "#contact", label: UI_COPY.nav.contact[lang] },
   ];
 
@@ -52,8 +52,8 @@ export function Navbar({ lang, onToggleLang, onOpenTerminal }: NavbarProps) {
               {PROFILE.handle}
             </span>
             <span className="mt-1 flex items-center gap-1.5 text-[10px] font-medium text-cyber-green">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyber-green shadow-[0_0_8px_#00FFA3]" />
-              v7.0 // POLYGLOT
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyber-green shadow-[0_0_8px_#00FFA3]" />
+              v9.0 · 2017→2026
             </span>
           </span>
         </a>
@@ -73,6 +73,17 @@ export function Navbar({ lang, onToggleLang, onOpenTerminal }: NavbarProps) {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          <a
+            href="#contact"
+            className="hidden items-center gap-1.5 rounded-full border border-cyber-green/40 bg-cyber-green/12 px-2.5 py-1 text-[11px] font-semibold text-cyber-green transition hover:bg-cyber-green/20 lg:inline-flex"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyber-green opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-cyber-green" />
+            </span>
+            <span>{PROFILE.availableShort[lang]}</span>
+          </a>
+
           <button
             type="button"
             onClick={onOpenTerminal}
